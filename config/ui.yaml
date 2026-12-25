@@ -1,0 +1,13 @@
+# Text shown by the frontend, served by GET /api/meta (Task 7.2).
+# Change wording here, not in the frontend code.
+
+welcome: "Hi! I answer factual questions about HDFC Mutual Fund schemes, using official sources."
+subtitle: >-
+  Ask about expense ratios, exit loads, minimum SIP, lock-in periods, riskometer, benchmarks,
+  fund managers or how to get your account statement.
+examples:
+  - "What is the expense ratio of HDFC Mid Cap Fund?"
+  - "What is the lock-in period of HDFC ELSS Tax Saver Fund?"
+  - "How do I get my consolidated account statement?"
+disclaimer: "Facts-only. No investment advice."
+pii_notice: "Please don't enter PAN, Aadhaar, account numbers, OTPs, email or phone numbers."

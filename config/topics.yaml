@@ -1,0 +1,40 @@
+# Topics the assistant knows it has no verified source for.
+# A question matching one of these gets a fixed "information not available"
+# answer before retrieval, so the LLM is never called for it (saves Groq
+# tokens and rules out improvised answers).
+#
+# patterns: case-insensitive regular expressions, matched on the user query.
+# citation: a key under `reference_links` in sources.yaml (every answer needs one link).
+
+unavailable_topics:
+  - id: capital_gains_report
+    patterns:
+      - '\bcapital[\s-]*gains?\b'
+      - '\bcapital[\s-]*loss(es)?\b'
+      - '\b(cg|ltcg|stcg)\b'
+    message: >-
+      Information about capital-gains reports or statements is not available in my verified sources.
+    citation: amc_home
+
+  # Phase 5: Groww data for AUM / holdings was not ingested (only scheme facts), so
+  # these would always end in an LLM NOT_FOUND. Answer them here instead (no tokens).
+  - id: aum
+    patterns:
+      - '\baum\b'
+      - '\bassets? under management\b'
+      - '\b(fund|scheme|corpus) size\b'
+    message: >-
+      Information about a scheme's assets under management (AUM) is not available in my verified sources.
+    citation: amc_home
+
+  - id: portfolio_holdings
+    # Only the *scheme's* holdings: "a statement of all my holdings" is an account-statement question.
+    patterns:
+      - '\b(top|stock|equity|sector|portfolio) holdings?\b'
+      - '\bholdings? (of|in) (hdfc|the (fund|scheme)|this (fund|scheme))\b'
+      - '\bportfolio (composition|breakdown|of the (fund|scheme))\b'
+      - '\b(which|what) (stocks|shares|companies) (does|do|is|are)\b'
+      - '\bsector (allocation|weight|exposure)\w*\b'
+    message: >-
+      Information about a scheme's portfolio holdings is not available in my verified sources.
+    citation: amc_home

@@ -1,0 +1,31 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
+  "category": "Equity",
+  "exit_load": "Exit load of 1% if redeemed within 1 year.",
+  "expense_ratio_as_on": "2026-12-23",
+  "expense_ratio_pct": 0.94,
+  "fetched_at": "2026-12-25T13:03:04Z",
+  "fund_managers": [
+    "Amar Kalkundrikar",
+    "Gopal Agrawal",
+    "Bhagyesh Kagalkar"
+  ],
+  "launch_date": "2021-12-10",
+  "lock_in": null,
+  "lumpsum_allowed": true,
+  "min_lumpsum": 100,
+  "min_sip": 100,
+  "objective": "The scheme seeks to generate long term capital appreciation by investing in equity and equity related securities of large cap, mid cap and small cap companies.",
+  "official_links": {
+    "scheme_page": "https://www.hdfcfund.com/our-products/hdfc-multi-cap-fund"
+  },
+  "plan_type": "Direct",
+  "riskometer": "Very High",
+  "scheme_id": "hdfc-multi-cap",
+  "scheme_name": "HDFC Multi Cap Fund Direct Growth",
+  "sip_allowed": true,
+  "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+  "stamp_duty": "0.005% (from July 1st, 2020)",
+  "sub_category": "Multi Cap"
+}

@@ -1,0 +1,42 @@
+# Source registry (architecture.md §5.1).
+# Every URL the system may fetch or cite is listed here. Nothing outside this
+# file is fetched or used as a citation.
+
+schemes:            # fetched daily; one SchemeFacts record each
+  - id: hdfc-mid-cap
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+  - id: hdfc-small-cap
+    url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+  - id: hdfc-large-cap
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - id: hdfc-silver-etf-fof
+    url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+  - id: hdfc-multi-cap
+    url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+
+collections:        # discovery only: HDFC entries are followed to their scheme pages
+  follow: true      # set to false to freeze the corpus to `schemes:` only
+  amc_filter: HDFC
+  pages:
+    - id: best-tax-saving
+      url: https://groww.in/mutual-funds/collections/best-tax-saving
+    - id: best-high-return
+      url: https://groww.in/mutual-funds/collections/best-high-return
+
+process_docs:       # account-statement how-tos (capital-gains reports are out of scope: config/topics.yaml)
+  # mode: scrape | curated  (decided per document in Phase 1, Task 1.4)
+  # chunk: false -> fetched and kept as a citation link, but not embedded (Task 1.3)
+  - id: kfintech-cas
+    url: https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement
+    mode: scrape
+  - id: mfcentral
+    url: https://www.mfcentral.com/
+    mode: scrape
+    chunk: false    # marketing homepage; no statement or capital-gains steps
+
+reference_links:    # never embedded; used only as fixed links in responses
+  refusal_education:
+    - https://www.amfiindia.com/investor
+    - https://investor.sebi.gov.in/
+  amc_home: https://www.hdfcfund.com/
+  nav: https://www.amfiindia.com/net-asset-value

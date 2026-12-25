@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WGL5MTZ');
+    </script>
+    <!-- End Google Tag Manager -->
+    
+    <link rel="shortcut icon" href="/Investors/images/favicon.ico">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    
+    <title>
+        Consolidated Account Statement | KFintech MFS Investor Portal
+    </title>
+    <meta name="description" content="Login to the Kfintech MFS Investor Portal.">
+    <meta name="keywords" content="Kfintech MFS Investor Login, MFS Investor Login">
+
+    <link rel="icon" type="image/x-icon" href="/investor/img/favicon.ico">
+    <link rel="stylesheet" href="/investor/css/font-awesome.min.css">
+    <link href="/investor/css/bootstrap.css" rel="stylesheet" />
+    <link href="/investor/css/mdb.css" rel="stylesheet">
+    <link href="/investor/css/style.css" rel="stylesheet">
+    <link href="/investor/css/bootstrap-material-datetimepicker.css" rel="stylesheet" />
+    <link href="/investor/font/iconfont/material-icons.css" rel="stylesheet" />
+
+    
+    <script src="/investor/css/investors-assets/js/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js"></script>
+    <script src="/investor/Scripts/jquery.validate.js"></script>
+    <script src="/investor/Scripts/jquery.validate.unobtrusive.js"></script>
+    <script type="text/javascript" src="/investor/js/moment-with-locales.min.js?Key=1"></script>
+    <script type="text/javascript" src="/investor/js/bootstrap-material-datetimepicker.js"></script>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDuSmVkZrpCtxoGMdI4_gqpyHnERPQ_OY4"></script>
+    
+    
+    <script>
+        var PUBLIC_PEM = null;
+
+    var PUBLIC_PEM = null;
+
+      $(document).ready(function () {
+
+          $.ajax({
+              url: '/investor/General/PublicKey',
+              type: 'GET',
+              cache: false,              // ✅ prevent cached/empty key
+              success: function (pem) {
+
+                  if (!pem || pem.length === 0) {
+                      console.error("Public key is empty");
+                      $('#debug').text('Public key is empty.');
+                      return;
+                  }
+
+                  PUBLIC_PEM = pem;
+                  $('#btnEncryptSend').prop('disabled', false);
+                  $('#debug').text('Loaded public key from server.');
+              },
+              error: function (xhr, status, err) {
+                  console.error("Public key load failed:", err);
+                  $('#debug').text('Failed to load public key. Ensure keys are generated.');
+              }
+          });
+
+      });
+
+
+      function wordArrayToBase64(wa) { return CryptoJS.enc.Base64.stringify(wa); }
+
+      function bytesToWordArray(u8) {
+
+          var words = [];
+
+          for (var i = 0; i < u8.length; i += 4) {
+
+              words.push(
+
+                  (u8[i] << 24) |
+
+                  ((u8[i + 1] || 0) << 16) |
+
+                  ((u8[i + 2] || 0) << 8) |
+
+                  (u8[i + 3] || 0)
+
+              );
+
+          }
+
+          return CryptoJS.lib.WordArray.create(words, u8.length);
+
+      }
+
+      function randomBytes(len) {
+
+          if (window.crypto && window.crypto.getRandomValues) {
+
+              var u8 = new Uint8Array(len);
+
+              window.crypto.getRandomValues(u8);
+
+              return bytesToWordArray(u8);
+
+          }
+
+          return CryptoJS.lib.WordArray.random(len);
+
+      }
+
+
+      function encryptHybrid(plainText, publicPem) {
+
+          return new Promise(function (resolve, reject) {
+
+              try {
+
+                  var aesKey = randomBytes(32);
+
+                  var hmacKey = randomBytes(32);
+
+                  var iv = randomBytes(16);
+
+
+                  var cipherParams = CryptoJS.AES.encrypt(
+
+                      CryptoJS.enc.Utf8.parse(plainText),
+
+                      aesKey,
+
+                      { iv: iv, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+
+                  );
+
+                  var cipherWA = cipherParams.ciphertext;
+
+                  var ivPlusCipher = iv.clone().concat(cipherWA);
+
+                  var hmacWA = CryptoJS.HmacSHA256(ivPlusCipher, hmacKey);
+
+
+                  var keyBundle = JSON.stringify({
+
+                      k: CryptoJS.enc.Base64.stringify(aesKey),
+
+                      h: CryptoJS.enc.Base64.stringify(hmacKey)
+
+                  });
+
+
+                  var encryptor = new JSEncrypt();
+
+                  encryptor.setPublicKey(publicPem);
+
+                  var rsaEncKeyBase64 = encryptor.encrypt(keyBundle);
+
+                  if (!rsaEncKeyBase64) { return reject(new Error('RSA encryption failed. Check public PEM.')); }
+
+
+                  resolve({
+
+                      rsaEncKey: rsaEncKeyBase64,
+
+                      iv: CryptoJS.enc.Base64.stringify(iv),
+
+                      cipher: CryptoJS.enc.Base64.stringify(cipherWA),
+
+                      hmac: CryptoJS.enc.Base64.stringify(hmacWA)
+
+                  });
+
+              } catch (e) { console.log(e.message); reject(e); }
+
+          });
+
+      }
+        $(document).ready(function () {
+            (function () {
+                var FOCUSABLE = [
+                    'a[href]',
+                    'area[href]',
+                    'button:not([disabled])',
+                    'input:not([disabled]):not([type="hidden"])',
+                    'select:not([disabled])',
+                    'textarea:not([disabled])',
+                    '[tabindex]:not([tabindex="-1"])',
+                    '[contenteditable="true"]'
+                ].join(',');
+
+                var openerStack = [];
+
+                function getFocusable(modal) {
+                    return Array.prototype.slice
+                        .call(modal.querySelectorAll(FOCUSABLE))
+                        .filter(function (el) {
+                            return el.getAttribute('aria-hidden') !== 'true'
+                                && !el.hasAttribute('disabled')
+                                && (el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+                        });
+                }
+
+                function onKeydown(e) {
+                    var modal = e.currentTarget;
+
+                    if (e.key === 'Escape' || e.keyCode === 27) {
+                        e.preventDefault();
+                        close(modal);
+                        return;
+                    }
+
+                    if (e.key !== 'Tab' && e.keyCode !== 9) return;
+
+                    var focusable = getFocusable(modal);
+                    if (focusable.length === 0) {
+                        e.preventDefault();
+                        modal.focus();
+                        return;
+                    }
+
+                    var first = focusable[0];
+                    var last = focusable[focusable.length - 1];
+                    var active = document.activeElement;
+
+                    if (e.shiftKey && (active === first || !modal.contains(active))) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && active === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+
+                function open(modal) {
+                    if (!modal) return;
+                    openerStack.push(document.activeElement);
+
+                    modal.removeAttribute('aria-hidden');
+                    modal.style.display = 'block';
+                    modal.classList.add('show');
+
+                    var focusable = getFocusable(modal);
+                    var initial = modal.querySelector('[autofocus]') || focusable[0] || modal;
+                    initial.focus();
+
+                    modal.addEventListener('keydown', onKeydown);
+                }
+
+                function close(modal) {
+                    if (!modal) return;
+
+                    modal.removeEventListener('keydown', onKeydown);
+                    modal.classList.remove('show');
+                    modal.style.display = 'none';
+                    modal.setAttribute('aria-hidden', 'true');
+
+                    var opener = openerStack.pop();
+                    if (opener && typeof opener.focus === 'function' && document.body.contains(opener)) {
+                        opener.focus();
+                    }
+                }
+
+                document.addEventListener('click', function (e) {
+                    var dismiss = e.target.closest('[data-dismiss="modal"]');
+                    if (!dismiss) return;
+                    var modal = dismiss.closest('.modal');
+                    if (modal) close(modal);
+                });
+
+                window.A11yModal = { open: open, close: close };
+            })();
+            try {
+                $.material.options.autofill = true;
+                $.material.init();
+            }
+            catch (ex) { }
+        });
+
+    </script>
+    <script type="text/javascript">
+
+        function upperCaseFunction(a) {
+            setTimeout(function () {
+                a.value = a.value.toUpperCase();
+            }, 1);
+        }
+        $(document).ready(function () {
+            //Disable full page
+            //$('body').bind('cut copy paste', function (e) {
+            //    e.preventDefault();
+            //});
+
+            //Disable mouse right click
+            $("body").on("contextmenu", function (e) {
+                return false;
+            });
+
+            history.pushState(null, null, location.href);
+            window.onpopstate = function () {
+                history.go(1);
+            };
+        });
+
+    </script>
+    
+
+    
+
+    
+
+    <script type="text/javascript">
+        var $zoho = $zoho || {}; $zoho.salesiq = $zoho.salesiq || { widgetcode: "e19b37f4550e4431d01a038cddd6f980df2c6cd0c025e2b04b136b5f32c7b4d5b7d009e301c5ca03aa5e1439c377467e", values: {}, ready: function () { } }; var d = document; s = d.createElement("script"); s.type = "text/javascript"; s.id = "zsiqscript"; s.defer = true; s.src = "https://salesiq.zoho.in/widget"; t = d.getElementsByTagName("script")[0]; t.parentNode.insertBefore(s, t); d.write("<div id='zsiqwidget'></div>");
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-216093041-2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-216093041-2');
+    </script>
+
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGL5MTZ"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="container-fluid p-0">
+        <header>
+            <nav class="navbar fixed-top navbar-expand-lg navbar-light white scrolling-navbar pl-md-5">
+                <a href='https://www.kfintech.com/' target="_blank" aria-label="KFintech homepage (opens in a new tab)" rel="noopener noreferrer">
+                    
+                    <img id="mainlogo" style="max-width:100%" src="../img/kfintech-logo.svg" alt="">
+                </a>
+                <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse mr-5" id="navbarSupportedContent">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="/investor/">Home <span class="sr-only">(current)</span></a>
+                        </li>
+                        
+                        <li class="nav-item dropdown border-0">
+                            <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink1" data-toggle="dropdown" aria-haspopup="true">About Us</a>
+                            <div class="dropdown-menu dropdown-primary z-depth-3 border-0" aria-labelledby="navbarDropdownMenuLink1">
+                                <a class="dropdown-item" href='https://kfintech.com/about-us/' target="_blank">Overview</a>
+                                
+                                
+                                
+                                
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/mfs/Generalpages/ourCredential.aspx' target="_blank">Our Credentials</a>
+                                
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown border-0">
+                            <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true">Other Services</a>
+                            <div class="dropdown-menu dropdown-primary z-depth-3 border-0" aria-labelledby="navbarDropdownMenuLink2">
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/mfs/distributor/distributor_Login.aspx' target="_blank">Distributor Services</a>
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/econnect' target="_blank">Korp Connect</a>
+                                <a class="dropdown-item" href='https://fundswatch.kfintech.com/amcservices/' target="_blank">AMC Services</a>
+                                <a class="dropdown-item" href='https://cpupload.kfintech.com/ChannelServices/CP_Login.aspx' target="_blank">Channel Partner Services</a>
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/mfs/RIA/RIA_Login.aspx' target="_blank">RIA Services</a>
+                                
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/kfintechalternative/' target="_blank">AIF Investors</a>
+                                <a class="dropdown-item" href='https://www.mfcentral.com/' target="_blank">MFCentral</a>
+
+                            </div>
+                        </li>
+                        
+                        <li class="nav-item dropdown border-0">
+                            <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink4" data-toggle="dropdown" aria-haspopup="true">Information Center</a>
+                            <div class="dropdown-menu dropdown-primary z-depth-3 border-0" aria-labelledby="navbarDropdownMenuLink4">
+                                <a class="dropdown-item" href='/investor/General/eNACHOTMCancellation' target="_blank">eNACH/ OTM Cancellation</a>
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/mfs/Generalpages/Download%20Forms.aspx?frm=iC' target="_blank">Download Forms</a>
+                                <a class="dropdown-item" href='https://mfs.kfintech.com/mfs/Generalpages/LatestNAV.aspx?frm=iC' target="_blank">Latest NAV</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/NAVDividend/NAV_Dividend.aspx" target="_blank">Historical NAV</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/FundoPaedia/NfundoPaedia.aspx?frm=iC" target="_blank">Fundopaedia</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/GeneralPages/serviceRequest.aspx?frm=iC" target="_blank">Service Requests</a>
+                                
+                                <a class="dropdown-item" href="https://www.kfinkra.in/" target="_blank">KYC Status</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/InvestorServices/InvCustomerCare.aspx?frm=iC" target="_blank">Investor Services Desk</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/PROCESS%20NOTE%20ON%20DMAT-REMAT%20&%20REDEMPTION%20OF%20UNITS%20Ver%202%202%2026%20APR%202013.pdf" target="_blank">DEMAT of Units</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://www.kfintech.com/contact-us/">Contact Us</a>
+                        </li>
+                        <li style="display: none;" class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="http://example.com" id="navbarDropdownMenuLink1" data-toggle="dropdown" aria-haspopup="true"
+                               aria-expanded="false">Downloads</a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                <a class="dropdown-item" href="/investor/General/NACHFormMandates" target="_blank">NACH Form Mandates </a>
+                                
+                                <a class="dropdown-item" href="/investor/General/AadhaarKYCProcess" target="_blank">Aadhaar KYC Process </a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/FATCA_CRS_Declaration_form_Individual.pdf" target="_blank">FATCA Form – Individuals </a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/FATCA_CRS_Declaration_form_Entities.pdf" target="_blank">FATCA Form – Entities </a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/InvestorServices/Request%20For%20Cancellation%20Of%20%20SIP-STP-SWP.pdf" target="_blank">SIP/STP/SWP Cancellation Request</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/InvestorServices/COMMON%20TRANSACTION%20FORM.pdf" target="_blank">Common Transaction Form</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/InvestorServices/KTrack%20User%20Guide%20V2.pdf" target="_blank">KTRACK User Guide</a>
+                                <a class="dropdown-item" href="https://mfs.kfintech.com/mfs/kfintech%20Easy%20SMS%20services%20guide.pdf" target="_blank">KFintech Easy SMS Services Guide</a>
+                                <a class="dropdown-item" href="/investor/General/PANBasedServices" target="_blank">PAN Based Services </a>
+                                <a class="dropdown-item" href="/investor/General/TransactionSlip" target="_blank">Transaction Slip</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <div id="mySidenav" class="sidenav" style="display:none;">
+            <div id="text4">
+                <a href="#" id="need-help" data-toggle="modal" data-target="#modalLoginForm">
+                    <span id="g"><i class="fa fa-question" aria-hidden="true"></i>Quick Link</span><span id="h" data-toggle="tooltip" data-placement="left" title="Need Help"><i class="fa fa-question" aria-hidden="true"></i>Need Help</span>
+                </a>
+            </div>
+            <div id="text2">
+                <a href="#" id="contact">
+                    <span id="c"><i class="fa fa-phone" aria-hidden="true"></i>Quick Link</span><span id="d"><i class="fa fa-phone" aria-hidden="true"></i>1800-419-7744</span>
+                </a>
+            </div>
+            <div id="text1">
+                <a href="mailto:investorsupport.mfs@kfintech.com" id="email">
+                    <span id="a"><i class="fa fa-envelope" aria-hidden="true"></i>Quick Link</span><span id="b"><i class="fa fa-envelope" aria-hidden="true"></i>investorsupport.mfs@kfintech.com</span>
+                </a>
+            </div>
+            <div id="text3">
+                <a href="/investor/General/LocateUs" id="locateus">
+                    <span id="e"><i class="fa fa-map-marker" aria-hidden="true"></i>Quick Link</span><span id="f"><i class="fa fa-map-marker" aria-hidden="true"></i>Locate Us</span>
+                </a>
+            </div>
+        </div>
+        <main id="mainContent" role="main" aria-label="Main Content">
+            
+
+
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<link href="/investor/css/cssnew.css" rel="stylesheet" />
+
+
+<form id="formConsolidatedAccountStatement" action="post">
+    <div class="container-fluid">
+        <div class="container mt-5 pt-5 mobLayoutCBAS">
+            <div class="card cbr mb-4">
+                <h1 class="card-hd mt-4 ml-md-4">Consolidated Account Statement </h1>
+                <div class="card-body ml-4">
+                    <p class="text-sz">
+                        "KFintech and CAMS  have come together to provide great convenience to investors by allowing them to see a consolidated view of their portfolio as a Mailback Statement.
+                        If you have registered an email address in your folios across Funds serviced by CAMS and KFintech, you can use this Mailback Service to obtain a consolidated PDF Account Statement at your registered email address"
+
+                    </p>
+
+
+                    <div class="form-row col-md-6 clsdivEmail">
+                        <div class="col">Statement Type</div>
+                        <div class="col custom-control custom-radio" id="Summary">
+                            <input type="radio" class="custom-control-input" id="defaultUnchecked" name="defaultExampleRadios" value="Summary" onclick="Summary();" checked>
+                            <label class="custom-control-label" for="defaultUnchecked">Summary</label>
+                        </div>
+                        <div class="col custom-control custom-radio">
+                            <input type="radio" class="custom-control-input" id="defaultChecked" name="defaultExampleRadios" value="Details" onclick="Details();">
+                            <label class="custom-control-label" for="defaultChecked">Detailed</label>
+                        </div>
+                    </div>
+                    <div class="form-row col-md-8" id="divdetail1" style="display: none">
+                        <div class="col">Period</div>
+                        <div class="col custom-control custom-radio">
+                            <input type="radio" class="custom-control-input" id="ddlFinancialYear" value="FinancialYear" name="defaultExampleRadios1" checked onclick="fnCurrentYear();">
+                            <label class="custom-control-label" for="ddlFinancialYear">Current Financial Year</label>
+                        </div>
+                        <div class="col custom-control custom-radio">
+                            <input type="radio" class="custom-control-input" id="ddlpreviousYear" value="previousYear" name="defaultExampleRadios1" onclick="fnPreviousYear();">
+                            <label class="custom-control-label" for="ddlpreviousYear">Previous Financial Year </label>
+                        </div>
+                        <div class="col custom-control custom-radio">
+                            <input type="radio" class="custom-control-input" id="ddlSpecificYear" value="SpecificYear" name="defaultExampleRadios1" onclick="fnSpecificYear();">
+                            <label class="custom-control-label" for="ddlSpecificYear">Specific Period </label>
+                        </div>
+                    </div>
+                    <div class="form-row mt-2 col-md-8" id="dvZeroBal">
+                        <input id="hdnzerobalfolio" name="Zerobalfolio" type="hidden" value="" />
+                        <div class="form-check form-check-inline ml-2">
+                            <input class="form-check-input" type="checkbox" name="zerobalfoliochkbox" id="zerobalfolio" value="Text">
+                            <label class="form-check-label" for="zerobalfolio">With zero balance folio</label>
+                        </div>
+                    </div>
+                    <div class="md-form col-md-5">
+                        <div class="pwd-field-wrap">
+                            <input class="form-control floating-label" data-val="true" data-val-required="Please enter AsOn date" id="AsOn" name="AsOn" placeholder="Date" type="text" value="" />
+                        </div>
+                    </div>
+                    <div id="divdetail2" style="display: none">
+                        <div class="md-form col-md-5">
+                            <div class="pwd-field-wrap">
+                                <input id="hiddenFromDate" name="hiddenFromDate" type="hidden" value="" />
+                                <input class="form-control floating-label" data-val="true" data-val-required="Please select From date from Calender" id="Fromdate" maxlength="30" name="Fromdate" placeholder="From Date" type="text" value="" />
+
+                                
+                            </div>
+                            <span class="field-validation-valid" data-valmsg-for="Fromdate" data-valmsg-replace="true" style="color:red;"></span>
+                        </div>
+                        <div class="md-form col-md-5">
+                            <div class="pwd-field-wrap">
+                                <input id="hiddenToDate" name="hiddenToDate" type="hidden" value="" />
+                                <input autocomplete="off" class="form-control floating-label" data-val="true" data-val-required="Please select To date from Calender" id="Todate" maxlength="30" name="Todate" placeholder="To Date" type="text" value="" />
+                                
+                            </div>
+                            <span class="field-validation-valid" data-valmsg-for="Todate" data-valmsg-replace="true" style="color:red;"></span>
+                        </div>
+                    </div>
+                    <div class="md-form col-md-5 clsdivEmail">
+                        <div class="pwd-field-wrap">
+                            <input autocomplete="email" class="form-control" data-val="true" data-val-regex="Please enter valid EmailID." data-val-regex-pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,6})$" data-val-required="Please enter email id" id="txtEmailId" maxlength="50" name="EmailId" type="text" value="" />
+                            <label for="txtEmailId" id="lblemail" class="pl-0">Enter Email ID</label>
+                        </div>
+                        <span class="field-validation-valid" data-valmsg-for="EmailId" data-valmsg-replace="true" style="color:red;"></span>
+                    </div>
+
+                    <div class="md-form col-md-5 clsdivEmail">
+                        <div class="pwd-field-wrap">
+                            <input autocomplete="off" class="form-control" data-val="true" data-val-regex="Entered PAN is Invalid" data-val-regex-pattern="^([a-zA-Z]){3}([AaBbCcFfGgHhLlJjPpTt]){1}([a-zA-Z]){1}([0-9]){4}([a-zA-Z]){1}?$" id="txtPan" maxlength="10" name="PAN" type="text" value="" />
+                            <label for="txtPan" class="pl-0">Enter PAN (optional)</label>
+                        </div>
+                        <span class="field-validation-valid" data-valmsg-for="PAN" data-valmsg-replace="true" style="color:red;"></span>
+                    </div>
+
+                    
+
+                    <div class="md-form row col-md-5">
+                        <div class="pwd-field-wrap">
+                            <label for="txtPassword">Enter Password</label>
+                            <input class="form-control" data-val="true" data-val-regex="Password must be minimum 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character." data-val-regex-pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=(?:.*?[!@#$%\^&amp;*\(\)\-_+=;:&#39;&quot;\/\[\]{},.&lt;>|`]){1}).{8,20}$" data-val-required="Please enter password" id="txtPassword" maxlength="12" name="Password" type="password" />
+                            <span toggle="#txtPassword" class="fa fa-fw fa-eye field-icon toggle-password position-absolute" tabindex="0" style="right: 10px; top: 50%; transform: translateY(-50%);"></span>
+                            <div class="kfin-tip-wrap">
+                                <span class="kfin-tip-icon"
+                                      tabindex="0"
+                                      role="button"
+                                      aria-label="Password Requirements: Password must be at least 8 characters long and contain at least one uppercase letter (A-Z), one lowercase letter (a-z), one numeric digit (0-9), and one special character from the following list: !&#64;#$%^&amp;*()-_+=;:'&quot;[]{}.,&lt;&gt;|\">
+                                    i
+                                </span>
+                                <span class="kfin-tip-bubble" role="tooltip">
+                                    <div class="kfin-tip-title">Password requirements</div>
+                                    <div class="kfin-tip-lead">Your password must contain:</div>
+                                    <ul class="kfin-tip-list">
+                                        <li>Minimum 8 characters</li>
+                                        <li>1 uppercase letter (A&ndash;Z)</li>
+                                        <li>1 lowercase letter (a&ndash;z)</li>
+                                        <li>1 number (0&ndash;9)</li>
+                                        <li>1 special character</li>
+                                    </ul>
+                                    <div class="kfin-tip-special">
+                                        Allowed special characters:<br>
+                                        <code>@ ! # $ * _ - &amp; % ^ + = . , ; : ( ) [ ] &lt; &gt; / | ' "</code>
+                                    </div>
+                                </span>
+                                <!-- tooltip bubble here -->
+                            </div>
+
+                        </div>
+
+                        
+
+                        <span class="field-validation-valid" data-valmsg-for="Password" data-valmsg-replace="true" id="valtxtpassword" style="color:red;"></span>
+                    </div>
+
+
+                    <div class="md-form col-md-5">
+                        <div class="pwd-field-wrap">
+                            <label for="rpsd" class="pl-0">Re-Enter Password</label>
+                            <input class="form-control" data-val="true" data-val-equalto="Password and confirm password should be the same." data-val-equalto-other="*.Password" data-val-required="Please enter confirm password" id="rpsd" maxlength="12" name="confirmPwd" type="password" />
+                            <span toggle="#rpsd" class="fa fa-fw fa-eye field-icon toggle-repassword position-absolute" tabindex="0" style="right: 20px; top: 50%; transform: translateY(-50%);"></span>
+                            <span class="field-validation-valid" data-valmsg-for="confirmPwd" data-valmsg-replace="true" style="color:red;"></span>
+                        </div>
+                    </div>
+                    <div class="md-form col-md-5">
+                        <div class="pwd-field-wrap">
+                            <div class="form-group" style="margin-top: 15px;">
+    <label class="control-label pl-1">Security Check</label>
+    <div class="captcha-container" style="margin-bottom: 10px;">
+        <!-- Points directly to our Image Stream Controller action -->
+        <img id="captchaImg" src="/investor/Captcha/GetCaptchaImage" alt="CAPTCHA Challenge" />
+        <!-- Refresh Link -->
+        <a href="#" id="refreshCaptcha" style="margin-left: 10px; font-size: 0.9em;">Refresh Image</a>
+    </div>
+    <input type="text" id="CaptchaInput" class="form-control" placeholder="Enter characters shown above" maxlength="6" autocomplete="off" />
+</div>
+
+<script type="text/javascript">
+    
+    window.refreshCaptchaImage = function() {
+    $('#CaptchaInput').val('');
+    var img = document.getElementById('captchaImg');
+    if(img) {
+        img.src = '/investor/Captcha/GetCaptchaImage?' + new Date().getTime();
+    }
+};
+
+document.getElementById('refreshCaptcha').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.refreshCaptchaImage();
+});
+
+
+
+</script>
+                            <input id="Captcha" name="Captcha" type="hidden" value="" />
+                        </div>
+                        
+                    </div>
+
+                    
+                    <p class="pl-3">
+                        Note : The statement will be delivered to you in a secure PDF format, please enter a self-extraction password to secure the statement.<br />
+                        You will need this password to open the statement.
+                        <br>
+                        By clicking Submit you will be requesting us to consolidate your investments across your holdings in KFintech served Mutual Funds and to send the statement via email.
+                    </p>
+                    <div>
+                        <button type="Submit" value="Submit" id="btnsubmit" class="btn bgcp waves-effect waves-light btn-round mt-3 mb-3">Submit</button>
+                    </div>
+                    <div>
+                        
+                        <input id="hdnSessionEmail" name="hdnSessionEmail" type="hidden" value="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="md-form text-center" tabindex="0" role="alertdialog" aria-modal="true" aria-labelledby="ModalError" style="display: block;">
+        <div class="modal fade" id="popGoogleErr" tabindex="-1" role="dialog" aria-labelledby="OTPmsg" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="text-center">
+                            <i class="material-icons mi-size my-3 animated rotateIn" aria-label="close" tabindex="0" role="button" aria-hidden="true">close</i>
+                            <p id="ppopGoogleErr"></p>
+                        </div>
+                        <button type="button" id="btnpopGoogleErr" class="btn bgc btn-round waves-effect waves-light" data-dismiss="modal">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-form text-center" tabindex="0" role="alertdialog" aria-modal="true" aria-labelledby="ModalError" style="display: block;">
+        <div class="modal fade" id="popGoogleErr2" tabindex="-1" role="dialog" aria-labelledby="OTPmsg" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="text-center">
+                            <i class="fa fa-check-square-o fa-4x mb-3 animated rotateIn"></i>
+                            <p id="ppopGoogleErr2"></p>
+                        </div>
+                        <button type="button" id="btnpopGoogleErr2" class="btn bgc btn-round waves-effect waves-light" data-dismiss="modal">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+        <script type="text/javascript">
+            $("#txtEmailId").val("");
+
+        </script>
+
+
+<script type='text/javascript'>
+
+    function Summary() {
+        if ($('#defaultUnchecked').is(":checked") == true) {
+            $('#AsOn').val('25/12/2026');
+            $("#Todate").val("");
+            $("#Fromdate").val("");
+
+            $("#AsOn").show();
+            $("#divdetail2").hide();
+            $("#divdetail1").hide();
+            $("#dvZeroBal").show();
+            $("#zerobalfolio").prop("checked", false);
+        }
+    }
+    function Details() {
+        if ($('#defaultChecked').is(":checked") == true) {
+            $("#AsOn").hide();
+            $("#AsOn").val("");
+            $("#divdetail2").show();
+            $("#divdetail1").show();
+            fnCurrentYear();
+            $("#dvZeroBal").hide();
+            $("#zerobalfolio").prop("checked", false);
+        }
+    }
+    function fnCurrentYear() {
+        $("#ddlSpecificYear").prop("checked", false);
+        $("#ddlpreviousYear").prop('checked', false);
+        $("#ddlFinancialYear").prop('checked', true);
+        $("#Todate,#Fromdate").removeClass('hasDatepicker');
+        $("#Todate,#Fromdate").val("");
+        $("#Todate,#Fromdate").unbind("mousedown");
+        //$("#lblfrdt,#lbltodt").addClass("active");
+        var currentdate = new Date();
+        var currentYear = (new Date).getFullYear();
+        var currentMonth = (new Date).getMonth() + 1;
+        var currentDay = (new Date).getDate();
+
+        if (currentMonth >= 4 && currentMonth <= 12) {
+
+            var lastYera = currentYear
+
+        } else {
+
+
+            var lastYera = currentYear - 1
+
+        }
+        if (currentDay < 10 && currentMonth < 10) {
+            var TodayDate = '0' + currentDay + '/0' + currentMonth + '/' + currentYear
+        }
+        else if (currentDay > 9 && currentMonth < 10) {
+            var TodayDate = currentDay + '/0' + currentMonth + '/' + currentYear
+        }
+        else if (currentDay < 10 && currentMonth > 9) {
+            var TodayDate = '0' + currentDay + '/' + currentMonth + '/' + currentYear
+        }
+        else {
+            var TodayDate = currentDay + '/' + currentMonth + '/' + currentYear
+        }
+
+        $("#Fromdate").val("01/04/" + lastYera);
+        $("#Todate").val(TodayDate);
+        $("#hiddenFromDate").val("01/04/" + lastYera);
+        $("#hiddenToDate").val(TodayDate);
+        $("#Fromdate").prop('disabled', true);
+        $("#Todate").prop('disabled', true);
+    }
+    function fnPreviousYear() {
+        $("#ddlpreviousYear").attr('checked', 'checked');
+        $("#Todate,#Fromdate").removeClass('hasDatepicker');
+        $("#Todate,#Fromdate").val("");
+        $("#Todate,#Fromdate").unbind("mousedown");
+        var currentYear = (new Date).getFullYear();
+        var currentMonth = (new Date).getMonth() + 1;
+        var currentDay = (new Date).getDate();
+        // var LastStartYear = currentYear - 2
+        if (currentMonth >= 4 && currentMonth <= 12) {
+
+            var LastStartYear = currentYear - 1
+
+        }
+        else {
+
+
+            var LastStartYear = currentYear - 2
+
+        }
+        var LastEndYear = LastStartYear + 1
+        var Previousfinacialyear = LastEndYear + 1
+        $("#Fromdate").val("01/04/" + LastStartYear);
+        //$("#Todate").val("31/03/" + currentYear);
+        $("#Todate").val("31/03/" + LastEndYear);
+        $("#hiddenFromDate").val("01/04/" + LastStartYear);
+        //$("#hiddenToDate").val("31/03/" + currentYear);
+        $("#hiddenToDate").val("31/03/" + LastEndYear);
+        $("#Fromdate").prop('disabled', true);
+        $("#Todate").prop('disabled', true);
+    }
+
+    function fnSpecificYear() {
+        $("#Fromdate").val("");
+        $("#Todate").val("");
+        $("#Fromdate").focus();
+        $("#Fromdate").prop('disabled', false);
+        $("#Todate").prop('disabled', false);
+        var startDate, endDate;
+        startDate = $("#Fromdate").val();
+        endDate = $("#Todate").val();
+        if (startDate > endDate) {
+            $("#ppopGoogleErr").text("From Date Shuold be Less than To date.");
+            $('#popGoogleErr').modal('show');
+        }
+    }
+
+    $(document).ready(function () {
+
+        function togglePasswordField($toggleIcon, $passwordField) {
+            $toggleIcon.toggleClass("fa-eye fa-eye-slash");
+            if ($passwordField.attr("type") === "password") {
+                $passwordField.attr("type", "text");
+            } else {
+                $passwordField.attr("type", "password");
+            }
+        }
+
+        $(".toggle-password").on("click keydown", function (e) {
+            if (e.type === "click" || e.which === 13 || e.which === 32) {
+                e.preventDefault();
+                togglePasswordField($(this), $('#txtPassword'));
+            }
+        });
+
+        $(".toggle-repassword").on("click keydown", function (e) {
+            if (e.type === "click" || e.which === 13 || e.which === 32) {
+                e.preventDefault();
+                togglePasswordField($(this), $('#rpsd'));
+            }
+        });
+
+        function upperCaseF(a) {
+            //////debugger;
+            a.value = a.value.toUpperCase();
+        }
+        $('#txtPan').on('input', function () {
+            var pan = $(this).val().toUpperCase();
+            upperCaseF(this);
+            if (pan.length > 10) {
+                $(this).val(pan.substring(0, 10));
+                return;
+            }
+
+            if (pan.length <= 5) {
+                if (!/^[A-Z]*$/.test(pan)) {
+                    $(this).val(pan.substring(0, pan.length - 1));
+                }
+            } else if (pan.length <= 9) {
+                // Next 4 characters must be numeric
+                if (pan.length > 5 && !/^[A-Z0-9]*$/.test(pan)) {
+                    $(this).val(pan.substring(0, pan.length - 1)); // Remove last character if invalid
+                }
+                if (pan.length > 5 && pan.length <= 9 && isNaN(pan.charAt(pan.length - 1))) {
+                    $(this).val(pan.substring(0, pan.length - 1)); // Remove last character if it's not a number
+                }
+            } else if (pan.length === 10) {
+                // Last character must be an alphabet
+                if (!/^[A-Z]*$/.test(pan.charAt(9))) {
+                    $(this).val(pan.substring(0, pan.length - 1)); // Remove last character if invalid
+                }
+            }
+        });
+        //debugger;
+        $("#btnSuccess").css('visibility', 'hidden');
+
+        $("#btnSuccessCAS").css('visibility', 'visible');
+        Summary();
+        $('.b24 - widget - button - inner - container').hide()
+        $("#mySidenav").hide();
+        $('#AsOn').attr("disabled", "disabled");
+
+        $("#btnsubmit").click(function (e) {
+            //debugger;
+            e.preventDefault();
+
+            // grecaptcha.execute();
+            //var v = grecaptcha.getResponse();
+            //if (v.length == 0) {                            //swapnil 25-06-24
+            //    alert("Please select Captcha");
+            //    return false;
+            //}
+
+            if ($('#CaptchaInput').val() == "" && $('#CaptchaInput').val() == undefined && $('#CaptchaInput').val() == null)
+            {
+                alert("Please enter Captcha");
+                return false;
+            }
+
+            var flgValidation = 'N';
+            if ($('#defaultUnchecked').is(":checked") == true) {
+
+                flgValidation = "N";
+                if ($("#zerobalfolio").is(":checked")) {
+                    flgValidation = "Y";
+                }
+                else {
+                    flgValidation = "N";
+                }
+            }
+            //end
+
+            $('#hdnzerobalfolio').val(flgValidation);
+
+            $("#formConsolidatedAccountStatement").validate();
+            if ($("#formConsolidatedAccountStatement").valid()) {
+                if ($("#ddlSpecificYear").is(':checked')) {
+                    var startDate, endDate;
+                    startDate = $('#Fromdate').val();
+                    endDate = $('#Todate').val();
+                    var startDate1 = ($('#Fromdate').val()).split('/');
+                    var endDate1 = ($('#Todate').val()).split('/');
+                    var FinalstartDate1 = new Date(startDate1[2], startDate1[1], startDate1[0]);
+                    var FinalendDate1 = new Date(endDate1[2], endDate1[1], endDate1[0]);
+                    if (startDate == endDate && startDate != "" && endDate != "") {
+                        AlertMessage("FromDate cannot be same as ToDate..", "error");
+                        return false;
+                    }
+                    else if (FinalstartDate1 > FinalendDate1) {
+                        AlertMessage("To date should be greater than From date", "error");
+                        return false;
+                    }
+
+                }
+
+                $('#Captcha').val($('#CaptchaInput').val());
+
+                $.ajax({
+                    type: "POST",
+                    url: '/investor/General/ConsolidatedAccountStatement',
+                    async: true,
+                    data: $("#formConsolidatedAccountStatement").serialize(),
+                    success: function (result) {
+                        // ReloadCaptcha("div_Captcha");
+                        //grecaptcha.reset();
+                        //swapnil 25-06-24
+                        //nikita 23-09-2026
+                        if (result && result.status == "error") {
+                            AlertMessage("Request failed. Please try again.", "error");
+                            return;
+                        }
+                        //end
+                        if (result == "-3") {
+                            AlertMessage("Invalid CAPTCHA. Try again", 'error');
+                            $("#userdivOTP").hide();
+                            window.refreshCaptchaImage();
+                            return;
+                        }
+                        if (result == "-100") {
+                            AlertMessage("No investment found for the given details.", 'error');
+                            window.refreshCaptchaImage();
+                            return;
+                        }
+                        var list = jQuery.parseJSON(result);
+                        if (list.hasOwnProperty("Dtinformation")) {
+                            if (list.Dtinformation[0].Error_Code == "0") {
+                                //location.href = '/investor/General/ConsolidatedAccountStatement';
+                                AlertMessage("Your request for Consolidated Account Statement is submitted successfully.", "success");
+                                $('#Fromdate').val('')
+                                $('#Todate').val('')
+                                $('#txtPan').val('')
+                                $('#txtPassword').val('')
+                                if ($("#hdnSessionEmail").val() == "") {
+                                    $("label").removeClass("active");
+                                    $("#txtEmailId").val("");
+                                }
+                                else {
+                                    $("#txtEmailId").val($("#hdnSessionEmail").val());
+                                    $("#txtEmailId").addClass("active");
+                                }
+                                $('#rpsd').val('')
+                                $('#CaptchaInputText').val('')
+                                $("label").removeClass("active");
+                                $("#divdetail1").hide();
+                                $("#divdetail2").hide();
+                                $('#defaultUnchecked').click();
+                                $('#AsOn').val('25/12/2026');
+                                $("#AsOn").show();
+                                $("#mySidenav").hide();
+                                window.refreshCaptchaImage();
+                            }
+                            else if (list.Dtinformation[0].Error_Code == "400") {
+                                //location.href = '/investor/General/ConsolidatedAccountStatement';
+                                AlertMessage("Invalid CAPTCHA.Try again.", "error");
+                                window.refreshCaptchaImage();
+
+                            }
+                            else {
+                                window.refreshCaptchaImage();
+                                AlertMessage("The system encountered an error is " + list.Dtinformation[0].Error_Code + ". Please try again", "error");
+                            }
+                        }
+                    },
+                    error: function (result) {
+                        // ReloadCaptcha("div_Captcha");
+                        // alert(result);
+                        //grecaptcha.reset();
+                        window.refreshCaptchaImage();
+                    },
+                    failure: function (result) {
+                        //ReloadCaptcha("div_Captcha");
+                        //grecaptcha.reset();
+                        window.refreshCaptchaImage();
+                    }
+                });
+            }
+        });
+
+
+        $('#date').bootstrapMaterialDatePicker
+       ({
+           time: false,
+           clearButton: true,
+           format: 'DD/MM/YYYY'
+       });
+        $('#Fromdate').bootstrapMaterialDatePicker
+       ({
+           time: false,
+           clearButton: true,
+           format: 'DD/MM/YYYY',
+           maxDate: new Date()
+
+       }).on('change', function (e, date) {
+
+
+           $('#Todate').bootstrapMaterialDatePicker('setMinDate', date);
+       });
+
+        $('#Todate').bootstrapMaterialDatePicker
+     ({
+         time: false,
+         clearButton: true,
+         format: 'DD/MM/YYYY',
+         maxDate: new Date()
+     });
+        jQuery('#txtPan').keyup(function () {
+            $(this).val($(this).val().toUpperCase());
+        });
+
+    });
+
+</script>
+        </main>
+    </div>
+    <div>
+
+    </div>
+
+    <!--<div class="popup-md-form" tabindex="0" role="alertdialog" aria-modal="true" aria-labelledby="ModalError" style="display: block;">
+        <div class="md-form text-center">
+            <div class="modal fade" id="AlertMessage_Error" aria-labelledby="OTPmsg" aria-hidden="true">
+                <div class="modal-dialog" tabindex="0" role="dialog" aria-modal="true">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="text-center">
+                                <i class="material-icons mi-size my-3 animated rotateIn" aria-label="close" tabindex="0" role="button" aria-hidden="true">close</i>
+                                <h2 id="pAlertMessage_Error"></h2>
+                            </div>
+                            <button type="button" class="btn bgc btn-round waves-effect waves-light done-button" data-dismiss="modal" id="ModelDoneError">Done</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+    
+    <!--<div class="md-form text-center" tabindex="0" role="alertdialog" aria-modal="true" aria-labelledby="ModalError" style="display: block;">
+            <div class="modal fade" id="AlertMessage_success" aria-labelledby="OTPmsg" aria-hidden="true">
+                <div class="modal-dialog" tabindex="0" role="dialog" aria-modal="true">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="text-center">
+                                <i class="fa fa-check-square-o fa-4x mb-3 animated rotateIn"></i>
+                                <h2 id="pAlertMessage_success"></h2>
+                            </div>
+                            <button type="button" class="btn bgc btn-round waves-effect waves-light done-button" data-dismiss="modal" id="ModelDone" aria-label="close" tabindex="0" role="button" aria-hidden="true">Done</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+    <!-- Error modal -->
+    <div class="modal fade"
+         id="AlertMessage_Error"
+         tabindex="-1"
+         role="alertdialog"
+         aria-modal="true"
+         aria-labelledby="pAlertMessage_Error"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center">
+                        <button type="button"
+                                class="close-icon-btn my-3 "
+                                data-dismiss="modal"
+                                aria-label="Close error dialog">
+                            <i class="material-icons mi-size animated rotateIn"
+                               aria-hidden="true">close</i>
+                        </button>
+                        <h2 id="pAlertMessage_Error" tabindex="-1"></h2>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="button"
+                                class="btn bgc btn-round waves-effect waves-light done-button1"
+                                data-dismiss="modal"
+                                id="ModelDoneError">
+                            Done
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Success modal -->
+    <div class="modal fade"
+         id="AlertMessage_success"
+         tabindex="-1"
+         role="alertdialog"
+         aria-modal="true"
+         aria-labelledby="pAlertMessage_success"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center">
+                        
+                        <i class="fa fa-check-square-o fa-4x animated rotateIn"
+                           aria-hidden="true"></i>
+                        <h2 id="pAlertMessage_success" tabindex="-1"></h2>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="button"
+                                class="btn bgc btn-round waves-effect waves-light done-button1"
+                                data-dismiss="modal"
+                                id="ModelDone">
+                            Done
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="loader"></div>
+    <!-- SCRIPTS -->
+    <!-- JQuery -->
+    <!-- Bootstrap tooltips -->
+    <script type="text/javascript" src="/investor/js/popper.min.js"></script>
+    <!-- Bootstrap core JavaScript -->
+    <script type="text/javascript" src="/investor/js/bootstrap.min.js"></script>
+    <!-- MDB core JavaScript -->
+    <script type="text/javascript" src="/investor/js/mdb.min.js"></script>
+    <!-- Client Carousels -->
+    <script type="text/javascript" src="/investor/js/carousels.js"></script>
+
+
+    <script type="text/javascript">
+        let lastFocusedElement = null;
+
+        function AlertMessage(Text, Type) {
+            lastFocusedElement = document.activeElement;
+
+            var $modal;
+            if (Type == 'success') {
+                $('#pAlertMessage_success').text(Text);
+                $modal = $('#AlertMessage_success');
+            }
+            else if (Type == 'error') {
+                $('#pAlertMessage_Error').text(Text);
+                $modal = $('#AlertMessage_Error');
+            }
+            if ($modal && $modal.length) {
+                $modal.modal('show');
+            }
+        }
+
+        $('#AlertMessage_Error, #AlertMessage_success').on('show.bs.modal', function () {
+            $(this).removeAttr('aria-hidden');
+        });
+
+        $('#AlertMessage_Error, #AlertMessage_success').on('shown.bs.modal', function () {
+            var $modal = $(this);
+            $modal.removeAttr('aria-hidden');
+            var closeBtn = $modal.find('.close-icon-btn').get(0);
+            if (closeBtn) {
+                if (document.activeElement && document.activeElement !== closeBtn) {
+                    try { document.activeElement.blur(); } catch (err) {}
+                }
+                closeBtn.focus();
+            }
+        });
+
+        $('#AlertMessage_Error, #AlertMessage_success').on('hide.bs.modal', function () {
+            var $modal = $(this);
+            if ($.contains(this, document.activeElement)) {
+                document.activeElement.blur();
+            }
+            $modal.attr('aria-hidden', 'true');
+        });
+
+        $('#AlertMessage_Error, #AlertMessage_success').on('keydown', function (e) {
+            if (e.key === 'Tab' || e.keyCode === 9) {
+                var $focusable = $(this).find('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])').filter(':visible');
+                if (!$focusable.length) return;
+                var first = $focusable.get(0);
+                var last = $focusable.get($focusable.length - 1);
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        $('.modal').on('hidden.bs.modal', function () {
+            if (lastFocusedElement) {
+                setTimeout(() => {
+                    try { lastFocusedElement.focus(); } catch (err) {}
+                }, 100);
+            }
+        });
+
+    //loader
+    $(document).ajaxStart(function () {
+        $('#loader').addClass('loader').show();
+    }).ajaxStop(function () {
+        $('#loader').removeClass('loader').hide();
+    }).ajaxError(function () {
+        $('#loader').removeClass('loader').hide();
+    }).ajaxComplete(function () {
+        $('#loader').removeClass('loader').hide();
+    }).ajaxSuccess(function () {
+        $('#loader').removeClass('loader').hide();
+    });
+    window.onerror = function (message, source, lineno) {
+        console.log("Error: " + message + " at line " + lineno + " in " + source);
+        $('#loader').removeClass('loader').hide();
+    }
+    //loader
+    $(window).bind('beforeunload', function () {
+        $(this).scrollTop(0);
+    });
+    function ReloadCaptcha(elementId) {
+        $('#'+elementId).html('').load('/investor/General/LoadCaptcha');
+    }
+    // Tooltips Initialization
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+
+
+    //$(document).on('keydown', function (e) {
+    //    if (e.key === "Escape") {
+    //        //$('.modal-dialog').hide();   // or removeClass('open')
+    //        //$('.modal-backdrop').hide();   // or removeClass('open')
+    //        $('.modal').modal('hide');
+    //    }
+    //});
+
+
+    </script>
+    <style>
+
+    button.close-icon-btn {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        line-height: 1;
+    }
+    button.close-icon-btn:focus,
+    button.close-icon-btn:focus-visible {
+        outline: none;
+    }
+    #AlertMessage_Error h2#pAlertMessage_Error,
+    #AlertMessage_success h2#pAlertMessage_success {
+        font-size: 14px;
+        font-weight: normal;
+        margin: 0;
+        line-height: 1.4;
+    }
+    #AlertMessage_Error:focus,
+    #AlertMessage_success:focus {
+        outline: none;
+    }
+    #AlertMessage_Error .modal-content,
+    #AlertMessage_success .modal-content {
+        border: 3px solid transparent;
+    }
+    #AlertMessage_Error.show:focus-within .modal-content,
+    #AlertMessage_success.show:focus-within .modal-content,
+    #AlertMessage_Error:focus .modal-content,
+    #AlertMessage_success:focus .modal-content {
+        border: 3px solid #071324;
+    }
+    #firstname {
+    background-color: yellow;
+}
+     .loader {
+        overflow: visible;
+        margin: auto;
+        content: '';
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url(/investor/img/lightbox/preloader.gif) 50% 50% no-repeat rgba(0,0,0,0.3);
+        z-index: 9999;
+        border:0;
+    }
+
+    /*.done-button:hover,
+    .done-button:focus,
+    .done-button:focus-within,
+    .done-button:active {
+        border: 2px solid #071324;
+    }
+
+    .done-button1:hover,
+    .done-button1:focus,
+    .done-button1:focus-within,
+    .done-button1:active {
+        border: 2px solid #071324;
+    }*/
+        button,
+        input[type="button"],
+        input[type="submit"],
+        input[type="reset"],
+        .btn,
+        .button,
+        [class*="-button"] {
+            /* base styles you may want, e.g. transition */
+            transition: border-color 0.15s ease-in-out;
+        }
+
+            /* HOVER / ACTIVE — mouse feedback (existing behaviour preserved).
+               Kept as a border tint so the visual cue stays the same for
+               mouse users. */
+            button:hover,
+            button:active,
+            input[type="button"]:hover,
+            input[type="button"]:active,
+            input[type="submit"]:hover,
+            input[type="submit"]:active,
+            input[type="reset"]:hover,
+            input[type="reset"]:active,
+            .btn:hover,
+            .btn:active,
+            .button:hover,
+            .button:active,
+            [class*="-button"]:hover,
+            [class*="-button"]:active {
+                border: 2px solid #071324;
+                outline: none;
+            }
+
+            button:focus,
+            button:focus-visible,
+            button:focus-within,
+            input[type="button"]:focus,
+            input[type="button"]:focus-visible,
+            input[type="button"]:focus-within,
+            input[type="submit"]:focus,
+            input[type="submit"]:focus-visible,
+            input[type="submit"]:focus-within,
+            input[type="reset"]:focus,
+            input[type="reset"]:focus-visible,
+            input[type="reset"]:focus-within,
+            .btn:focus,
+            .btn:focus-visible,
+            .btn:focus-within,
+            .button:focus,
+            .button:focus-visible,
+            .button:focus-within,
+            [class*="-button"]:focus,
+            [class*="-button"]:focus-visible,
+            [class*="-button"]:focus-within {
+                outline: 4px solid #003366 !important;
+                outline-offset: 2px !important;
+                box-shadow: none !important;
+            }
+
+            a:focus-visible,
+            input:focus-visible,
+            select:focus-visible,
+            textarea:focus-visible,
+            summary:focus-visible,
+            [tabindex]:not([tabindex="-1"]):focus-visible,
+            [role="button"]:focus-visible,
+            [role="tab"]:focus-visible,
+            [role="link"]:focus-visible,
+            [role="menuitem"]:focus-visible,
+            [role="checkbox"]:focus-visible,
+            [role="radio"]:focus-visible,
+            [role="switch"]:focus-visible,
+            [role="option"]:focus-visible,
+            [contenteditable="true"]:focus-visible {
+                border: 3px solid #003366;
+                /*outline-offset: 2px !important;*/
+                box-shadow: none ;
+            }
+
+            /* Datepicker (.dtp) elements — apply focus border directly here
+               since this inline style block loads after the external CSS file. */
+            .dtp table.dtp-picker-days tr > td > a.dtp-select-day:focus,
+            .dtp table.dtp-picker-days tr > td > a.dtp-select-day:focus-visible {
+                border: 3px solid #003976 !important;
+                outline: none !important;
+                background: #e3f2fd !important;
+                color: #003976 !important;
+                display: inline-block !important;
+                box-sizing: border-box !important;
+                border-radius: 50% !important;
+            }
+            .dtp table.dtp-picker-days tr > td > a.dtp-select-day.selected:focus,
+            .dtp table.dtp-picker-days tr > td > a.dtp-select-day.selected:focus-visible {
+                border: 3px solid #003976 !important;
+                outline: none !important;
+                background: #0274bd !important;
+                color: #fff !important;
+                display: inline-block !important;
+                box-sizing: border-box !important;
+                border-radius: 50% !important;
+            }
+            .dtp .dtp-close a:focus,
+            .dtp .dtp-close a:focus-visible,
+            .dtp .p10 > a:focus,
+            .dtp .p10 > a:focus-visible,
+            .dtp a.dtp-select-month-before:focus,
+            .dtp a.dtp-select-month-before:focus-visible,
+            .dtp a.dtp-select-month-after:focus,
+            .dtp a.dtp-select-month-after:focus-visible,
+            .dtp a.dtp-select-year-before:focus,
+            .dtp a.dtp-select-year-before:focus-visible,
+            .dtp a.dtp-select-year-after:focus,
+            .dtp a.dtp-select-year-after:focus-visible {
+                border: 3px solid #fff !important;
+                outline: none !important;
+                display: inline-block !important;
+                border-radius: 50% !important;
+                box-sizing: border-box !important;
+            }
+            .dtp div.dtp-actual-month:focus,
+            .dtp div.dtp-actual-month:focus-visible,
+            .dtp div.dtp-actual-year:focus,
+            .dtp div.dtp-actual-year:focus-visible {
+                border: 3px solid #fff !important;
+                outline: none !important;
+                border-radius: 4px !important;
+            }
+            .dtp .dtp-buttons button:focus,
+            .dtp .dtp-buttons button:focus-visible {
+                border: 3px solid #003976 !important;
+                outline: none !important;
+                border-radius: 4px !important;
+            }
+            .dtp .year-picker-item:focus,
+            .dtp .year-picker-item:focus-visible {
+                border: 3px solid #003976 !important;
+                outline: none !important;
+                border-radius: 4px !important;
+                background: #e3f2fd !important;
+            }
+
+    .done-button1 {
+        display: block;
+        margin: 1rem auto 0;
+    }
+
+
+
+
+    </style>
+</body>
+</html>

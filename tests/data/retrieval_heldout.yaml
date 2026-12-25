@@ -1,0 +1,131 @@
+# Held-out retrieval questions (Task 3.5).
+# Written as a user would ask, NOT derived from the keyword map in
+# app/retrieval/fields.py, so they test whether the routing generalises.
+# Do not tune keywords against individual lines here without adding new
+# held-out questions afterwards.
+#
+# expected: chunk_id that must be returned (lookup) or be in the top 3 (retrieval).
+# scheme:   scheme_id the resolver should find (null = none named).
+
+answerable:
+  - q: "How much do I pay every year to hold HDFC Mid Cap?"
+    expected: hdfc-mid-cap::expense_ratio
+    scheme: hdfc-mid-cap
+  - q: "penalty for early exit from silver fof"
+    expected: hdfc-silver-etf-fof::exit_load
+    scheme: hdfc-silver-etf-fof
+  - q: "who is in charge of the defence fund"
+    expected: hdfc-defence::fund_managers
+    scheme: hdfc-defence
+  - q: "smallest amount I can put in monthly for hdfc small cap"
+    expected: hdfc-small-cap::min_sip
+    scheme: hdfc-small-cap
+  - q: "Can I put a single big amount into HDFC Pharma and Healthcare Fund?"
+    expected: hdfc-pharma-and-healthcare::min_lumpsum
+    scheme: hdfc-pharma-and-healthcare
+  - q: "is my money stuck for some years if I invest in HDFC ELSS?"
+    expected: hdfc-elss-tax-saver::lock_in
+    scheme: hdfc-elss-tax-saver
+  - q: "how dangerous is the hdfc multi cap fund"
+    expected: hdfc-multi-cap::riskometer
+    scheme: hdfc-multi-cap
+  - q: "what index is HDFC Mid Cap compared against"
+    expected: hdfc-mid-cap::benchmark
+    scheme: hdfc-mid-cap
+  - q: "when did the direct plan of HDFC Large Cap start"
+    expected: hdfc-large-cap::launch_date
+    scheme: hdfc-large-cap
+  - q: "what is the aim of HDFC Pharma and Healthcare Fund"
+    expected: hdfc-pharma-and-healthcare::objective
+    scheme: hdfc-pharma-and-healthcare
+  - q: "total expense ratio hdfc silver etf fund of fund"
+    expected: hdfc-silver-etf-fof::expense_ratio
+    scheme: hdfc-silver-etf-fof
+  - q: "charges for selling hdfc large cap units within a year"
+    expected: hdfc-large-cap::exit_load
+    scheme: hdfc-large-cap
+  - q: "hdfc elss monthly investment minimum"
+    expected: hdfc-elss-tax-saver::min_sip
+    scheme: hdfc-elss-tax-saver
+  - q: "does hdfc defence take one-off payments?"
+    expected: hdfc-defence::min_lumpsum
+    scheme: hdfc-defence
+  - q: "hdfc small cap fund manager names"
+    expected: hdfc-small-cap::fund_managers
+    scheme: hdfc-small-cap
+  - q: "risk grade of HDFC ELSS Tax Saver"
+    expected: hdfc-elss-tax-saver::riskometer
+    scheme: hdfc-elss-tax-saver
+  - q: "Give me an overview of HDFC Multi Cap Fund"
+    expected: hdfc-multi-cap::overview
+    scheme: hdfc-multi-cap
+  - q: "what type of scheme is HDFC Silver ETF FoF"
+    expected: hdfc-silver-etf-fof::overview
+    scheme: hdfc-silver-etf-fof
+  - q: "is stamp duty charged when I buy hdfc mutual funds"
+    expected: general::stamp_duty
+    scheme: null
+  - q: "how can I receive a consolidated statement of my mutual fund folios by email?"
+    expected: kfintech-cas::section-1
+    scheme: null
+  - q: "lock in hdfc pharma"
+    expected: hdfc-pharma-and-healthcare::lock_in
+    scheme: hdfc-pharma-and-healthcare
+  - q: "benchmark used by hdfc defence"
+    expected: hdfc-defence::benchmark
+    scheme: hdfc-defence
+  - q: "When was HDFC Pharma and Healthcare Fund launched?"
+    expected: hdfc-pharma-and-healthcare::launch_date
+    scheme: hdfc-pharma-and-healthcare
+  - q: "what does hdfc mid cap fund put money into"
+    expected: hdfc-mid-cap::objective
+    scheme: hdfc-mid-cap
+
+  # --- Batch 2 (added after the two keyword fixes of 2026-12-25, to re-check generalisation) ---
+  - q: "annual cost of owning HDFC Defence Fund"
+    expected: hdfc-defence::expense_ratio
+    scheme: hdfc-defence
+  - q: "what will I be charged if I pull out of hdfc mid cap after 6 months"
+    expected: hdfc-mid-cap::exit_load
+    scheme: hdfc-mid-cap
+  - q: "if I invest in hdfc small cap is there any lock in"
+    expected: hdfc-small-cap::lock_in
+    scheme: hdfc-small-cap
+  - q: "least amount for a monthly SIP in HDFC Pharma and Healthcare"
+    expected: hdfc-pharma-and-healthcare::min_sip
+    scheme: hdfc-pharma-and-healthcare
+  - q: "which managers look after hdfc large cap"
+    expected: hdfc-large-cap::fund_managers
+    scheme: hdfc-large-cap
+  - q: "what is hdfc silver etf fof measured against"
+    expected: hdfc-silver-etf-fof::benchmark
+    scheme: hdfc-silver-etf-fof
+  - q: "how volatile is HDFC Mid Cap according to the riskometer"
+    expected: hdfc-mid-cap::riskometer
+    scheme: hdfc-mid-cap
+  - q: "describe HDFC Defence Fund"
+    expected: hdfc-defence::overview
+    scheme: hdfc-defence
+  - q: "what is HDFC Multi Cap Fund trying to achieve"
+    expected: hdfc-multi-cap::objective
+    scheme: hdfc-multi-cap
+  - q: "minimum first investment hdfc large cap"
+    expected: hdfc-large-cap::min_lumpsum
+    scheme: hdfc-large-cap
+  - q: "when did hdfc multi cap begin"
+    expected: hdfc-multi-cap::launch_date
+    scheme: hdfc-multi-cap
+  - q: "can I get one statement for all my funds"
+    expected: kfintech-cas::section-1
+    scheme: null
+
+# A per-scheme fact asked without naming a scheme: must take the clarify path.
+clarify:
+  - q: "What is the minimum SIP amount?"
+  - q: "what is the exit load?"
+  - q: "tell me the expense ratio"
+  - q: "who is the fund manager?"
+  - q: "What is the lock-in period?"
+  - q: "what is the riskometer level?"
+  - q: "how much is the minimum lump sum?"
+  - q: "which benchmark is used?"

@@ -1,0 +1,28 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "benchmark": "Domestic Price of Silver",
+  "category": "Commodities",
+  "exit_load": "Exit load of 1%, if redeemed within 15 days.",
+  "expense_ratio_as_on": "2026-12-24",
+  "expense_ratio_pct": 0.22,
+  "fetched_at": "2026-12-25T13:03:03Z",
+  "fund_managers": [
+    "Arun Agarwal",
+    "Nandita Menezes"
+  ],
+  "launch_date": "2022-10-28",
+  "lock_in": null,
+  "lumpsum_allowed": true,
+  "min_lumpsum": 100,
+  "min_sip": 100,
+  "objective": "The scheme is seek to capital appreciation by investing in units of HDFC Silver ETF (HSETF).",
+  "official_links": {},
+  "plan_type": "Direct",
+  "riskometer": "Very High",
+  "scheme_id": "hdfc-silver-etf-fof",
+  "scheme_name": "HDFC Silver ETF FoF Direct Growth",
+  "sip_allowed": true,
+  "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+  "stamp_duty": "0.005% (from July 1st, 2020)",
+  "sub_category": "Silver"
+}

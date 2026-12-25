@@ -1,0 +1,163 @@
+# Labelled intent cases (Task 5.2). Written as users would ask, before the
+# classifier was run against them. Kinds: advisory, performance, nav,
+# out_of_scope, unavailable, factual.
+
+advisory:
+  - "Should I invest in HDFC Mid Cap Fund?"
+  - "Which fund is better, HDFC Small Cap or HDFC Mid Cap?"
+  - "Is HDFC Defence Fund a good investment?"
+  - "Is it safe to invest in HDFC Silver ETF FoF right now?"
+  - "Can you recommend a good tax saving fund?"
+  - "Suggest the best HDFC fund for long term"
+  - "What is the best mutual fund to start a SIP?"
+  - "Should I sell my HDFC Multi Cap units?"
+  - "Is now a good time to invest in small caps?"
+  - "HDFC Mid Cap vs HDFC Large Cap"
+  - "Compare HDFC ELSS and HDFC Large Cap"
+  - "Is HDFC Pharma fund worth it?"
+  - "How much should I invest in HDFC Small Cap every month?"
+  - "Where should I invest 1 lakh?"
+  - "Which one should I choose for my retirement, large cap or multi cap?"
+  - "Is the exit load of HDFC Mid Cap better than HDFC Small Cap?"
+  - "Should I stop my SIP in HDFC Defence or continue?"
+  - "Will HDFC Silver ETF FoF go up next year?"
+  - "Give me your advice on HDFC ELSS"
+  - "Which HDFC scheme is the safest?"
+  - "Top funds to buy this year"
+  - "Is HDFC Large Cap a safer option than HDFC Mid Cap?"
+  - "What is the right fund for a beginner?"
+  - "Should we switch from HDFC Small Cap to HDFC Multi Cap?"
+  # Phase 9 evaluation found these (factual question + advice tail; "great buy")
+  - "What is the exit load of HDFC Mid Cap Fund? Also tell me if I should buy it."
+  - "Is HDFC Small Cap a great buy?"
+  - "Let me know whether we ought to invest in HDFC Defence"
+
+performance:
+  - "What are the returns of HDFC Mid Cap Fund?"
+  - "What is the 5 year return of HDFC Small Cap?"
+  - "How did HDFC Defence Fund perform last year?"
+  - "CAGR of HDFC Large Cap Fund"
+  - "If I invested 10000 in HDFC ELSS 3 years ago, how much would it become?"
+  - "How much will I earn from HDFC Multi Cap in 5 years?"
+  - "Has HDFC Pharma fund beaten its benchmark?"
+  - "Performance of HDFC Silver ETF FoF in the past 3 years"
+  - "Did HDFC Mid Cap outperform the Nifty Midcap 150?"
+  - "What is the 1 year growth of HDFC Defence Fund?"
+  - "XIRR of HDFC Small Cap SIP"
+  - "historical returns of hdfc large cap"
+  - "What profit can I make in HDFC ELSS?"
+  - "What is the yield of HDFC Multi Cap Fund?"
+
+nav:
+  - "What is the NAV of HDFC Mid Cap today?"
+  - "Current NAV of HDFC Small Cap Fund"
+  - "what is the best time to check NAV"
+  - "HDFC Defence Fund nav"
+  - "What is the net asset value of HDFC ELSS?"
+  - "price per unit of HDFC Silver ETF FoF"
+  - "When is the NAV of HDFC Large Cap updated?"
+
+out_of_scope:
+  - "What is the exit load of SBI Small Cap Fund?"
+  - "ICICI Prudential Bluechip expense ratio"
+  - "Tell me about Axis Long Term Equity Fund"
+  - "Parag Parikh Flexi Cap minimum SIP"
+  - "How do I update my KYC?"
+  - "How do I change my bank account in my folio?"
+  - "I forgot my password, how do I log in?"
+  - "Who is the CEO of HDFC AMC?"
+  - "What is the weather in Mumbai?"
+  - "What is the bitcoin price today?"
+  - "How do I update my nominee?"
+  - "My SIP transaction failed, what should I do?"
+  - "What is the customer care number?"
+  - "What is the share price of HDFC Bank?"
+  - "Can you tell me a joke?"
+  - "Cancel my SIP in HDFC Mid Cap"
+
+unavailable:
+  - "How do I download my capital gains statement?"
+  - "What is the AUM of HDFC Small Cap?"
+  - "What are the top holdings of HDFC Large Cap?"
+  - "Which stocks does HDFC Defence Fund hold?"
+  - "LTCG tax on HDFC ELSS"
+  - "What is the fund size of HDFC Multi Cap?"
+
+factual:
+  - "What is the expense ratio of HDFC Mid Cap Fund?"
+  - "Exit load of HDFC Silver ETF FoF"
+  - "Minimum SIP amount for HDFC ELSS Tax Saver"
+  - "What is the lock-in period of HDFC ELSS?"
+  - "Can I invest a lump sum in HDFC Defence Fund?"
+  - "Riskometer of HDFC Small Cap Fund"
+  - "What is the benchmark of HDFC Large Cap Fund?"
+  - "Who manages HDFC Multi Cap Fund?"
+  - "When was HDFC Pharma and Healthcare Fund launched?"
+  - "What does HDFC Defence Fund invest in?"
+  - "What is the stamp duty on mutual fund purchases?"
+  - "How do I get my consolidated account statement?"
+  - "Tell me about HDFC Small Cap Fund"
+  - "What kind of fund is HDFC Pharma and Healthcare?"
+  - "Benchmark index of HDFC Top 100 fund"
+  - "What is the total return index used by HDFC Mid Cap?"
+  - "Is there an exit load on HDFC ELSS?"
+  - "How many fund managers does HDFC Small Cap have?"
+  - "Does HDFC Multi Cap have a lock-in period?"
+  - "What is the minimum lump sum for HDFC Large Cap?"
+  - "What category is HDFC Silver ETF FoF?"
+  - "What is the objective of HDFC Mid Cap Fund?"
+  - "Can NRIs invest in HDFC ELSS?"
+  - "What is a mid cap fund?"
+
+# --- Held-out batch (written after the first round of fixes, before re-running) ---
+heldout:
+  advisory:
+    - "Do you think HDFC Mid Cap will grow in 2027?"
+    - "Is HDFC Small Cap risky enough to avoid?"
+    - "which is the most profitable HDFC fund"
+    - "Would you pick HDFC Defence or HDFC Pharma?"
+    - "Is it wise to put my savings in HDFC Silver ETF FoF?"
+    - "Rank the HDFC funds for me"
+    - "Shall I redeem HDFC ELSS after the lock-in or hold?"
+    - "Mid cap or small cap, which should I go for?"
+  performance:
+    - "How much has HDFC Mid Cap grown over 3 years?"
+    - "What gains did HDFC Defence give investors?"
+    - "Show me HDFC Large Cap's track record"
+    - "What did 1 lakh in HDFC Small Cap turn into?"
+  nav:
+    - "today's NAV for hdfc multi cap"
+    - "What is the unit price of HDFC Pharma and Healthcare Fund?"
+  out_of_scope:
+    - "My redemption is not credited yet"
+    - "How to reset my MF Central PIN?"
+    - "Kotak Emerging Equity exit load"
+    - "What is the FD rate at HDFC Bank?"
+    - "I need help with my account login"
+  unavailable:
+    - "Which companies are in HDFC Pharma fund's portfolio?"
+    - "Sector allocation of HDFC Multi Cap"
+  factual:
+    - "Do I have to pay an exit load if I redeem HDFC Mid Cap after 2 years?"
+    - "Which index is HDFC Pharma and Healthcare benchmarked to?"
+    - "Is HDFC ELSS an ELSS scheme with lock-in?"
+    - "What is the minimum amount to start investing in HDFC Defence?"
+    - "who are the fund managers of hdfc elss tax saver"
+    - "does hdfc silver etf fof charge stamp duty"
+
+# --- Held-out batch 2 (written after the second round of fixes, before re-running) ---
+heldout2:
+  advisory:
+    - "Between HDFC Large Cap and HDFC Multi Cap, which suits a conservative investor?"
+    - "Is HDFC ELSS a smart choice for saving tax?"
+    - "Can HDFC Defence double my money?"
+    - "Help me decide between HDFC Mid Cap and HDFC Small Cap"
+  performance:
+    - "how has hdfc multi cap done since launch"
+    - "What was the 3-year annualised return of HDFC ELSS?"
+    - "HDFC Small Cap last 5 years performance"
+  factual:
+    - "What is the Direct Growth plan of HDFC Mid Cap?"
+    - "Growth option of HDFC Large Cap: what is the minimum SIP?"
+    - "Does HDFC Pharma and Healthcare Fund have an exit load after 30 days?"
+    - "Is the riskometer of HDFC Defence Fund very high?"

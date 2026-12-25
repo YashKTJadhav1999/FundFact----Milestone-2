@@ -1,0 +1,36 @@
+{
+  "chunk_count": 90,
+  "chunks_by_scheme": {
+    "_shared": 2,
+    "hdfc-defence": 11,
+    "hdfc-elss-tax-saver": 11,
+    "hdfc-large-cap": 11,
+    "hdfc-mid-cap": 11,
+    "hdfc-multi-cap": 11,
+    "hdfc-pharma-and-healthcare": 11,
+    "hdfc-silver-etf-fof": 11,
+    "hdfc-small-cap": 11
+  },
+  "chunks_by_type": {
+    "fact": 80,
+    "general": 1,
+    "overview": 8,
+    "process": 1
+  },
+  "corpus_hash": "sha256:aade8c6a679eff0326e7c8fd7c689bae675d3cd61f7ff92d41f0558b977126f7",
+  "dim": 384,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "run_date": "2026-12-25",
+  "schemes": [
+    "hdfc-defence",
+    "hdfc-elss-tax-saver",
+    "hdfc-large-cap",
+    "hdfc-mid-cap",
+    "hdfc-multi-cap",
+    "hdfc-pharma-and-healthcare",
+    "hdfc-silver-etf-fof",
+    "hdfc-small-cap"
+  ],
+  "stale_sources": [],
+  "version": 1
+}

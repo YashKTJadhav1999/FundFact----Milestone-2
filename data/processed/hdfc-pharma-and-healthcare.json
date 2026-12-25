@@ -1,0 +1,29 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "benchmark": "BSE Healthcare Total Return Index",
+  "category": "Equity",
+  "exit_load": "Exit load of 1%, if redeemed within 30 days.",
+  "expense_ratio_as_on": "2026-12-19",
+  "expense_ratio_pct": 1.03,
+  "fetched_at": "2026-12-25T13:03:09Z",
+  "fund_managers": [
+    "Nikhil Mathur",
+    "Bhagyesh Kagalkar",
+    "Gopal Agrawal"
+  ],
+  "launch_date": "2023-10-04",
+  "lock_in": null,
+  "lumpsum_allowed": true,
+  "min_lumpsum": 100,
+  "min_sip": 100,
+  "objective": "The scheme seeks to provide long-term capital appreciation by investing predominantly in equity and equity related securities of Pharma and healthcare companies.",
+  "official_links": {},
+  "plan_type": "Direct",
+  "riskometer": "Very High",
+  "scheme_id": "hdfc-pharma-and-healthcare",
+  "scheme_name": "HDFC Pharma And Healthcare Fund Direct Growth",
+  "sip_allowed": true,
+  "source_url": "https://groww.in/mutual-funds/hdfc-pharma-and-healthcare-fund-direct-growth",
+  "stamp_duty": "0.005% (from July 1st, 2020)",
+  "sub_category": "Sectoral"
+}

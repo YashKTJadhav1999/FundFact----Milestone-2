@@ -1,0 +1,366 @@
+{
+ "dim": 384,
+ "model": "BAAI/bge-small-en-v1.5",
+ "rows": [
+  {
+   "chunk_id": "general::stamp_duty",
+   "content_hash": "sha256:8f426b7cda15dd89714d45fca32a43500f9f518c3acf24049c76329390086ade"
+  },
+  {
+   "chunk_id": "hdfc-defence::benchmark",
+   "content_hash": "sha256:c035bdb703bfb4b8ec8a7087d829c089a5293fd2109a0e39ae7dd1ee3183064d"
+  },
+  {
+   "chunk_id": "hdfc-defence::exit_load",
+   "content_hash": "sha256:b5751988054bd21bfe99f6fe6c13cf9451a0faefbccab5cc4644aedd7a43f351"
+  },
+  {
+   "chunk_id": "hdfc-defence::expense_ratio",
+   "content_hash": "sha256:4e837444061fdb6d88a2cd8c8f109c8334c7b5766297ebd37245ee5a55a36abc"
+  },
+  {
+   "chunk_id": "hdfc-defence::fund_managers",
+   "content_hash": "sha256:c6c950af9929e100dba3ccd59dc739a99587def8c8eddd83f9ac9fd91a3e0ec5"
+  },
+  {
+   "chunk_id": "hdfc-defence::launch_date",
+   "content_hash": "sha256:0f4be8db03ba03de143f2c1c9fdb20d6c53379c622977bfe192f8c7950f9c6c1"
+  },
+  {
+   "chunk_id": "hdfc-defence::lock_in",
+   "content_hash": "sha256:d29b3f509e1aad332d6f1e274d383198323de7a2cc4f91facd2158716cecb941"
+  },
+  {
+   "chunk_id": "hdfc-defence::min_lumpsum",
+   "content_hash": "sha256:27a9677a81062cefe68f0db6646c3fc8a386d50a798aaf3b6f42237e8f19ce6a"
+  },
+  {
+   "chunk_id": "hdfc-defence::min_sip",
+   "content_hash": "sha256:2656fcf74b1602cf87d25e90c92fa43ba4b24a76472567716c5c33735bcb0ad3"
+  },
+  {
+   "chunk_id": "hdfc-defence::objective",
+   "content_hash": "sha256:7b698c6ba9ba385173ad40da6015fcc1b34d511537cc8cbd8fe6c94f5796576f"
+  },
+  {
+   "chunk_id": "hdfc-defence::overview",
+   "content_hash": "sha256:b538a99d90565bd9e2bde842f2f812feabf06efa7f954dd7dfe5ac4623ac3c42"
+  },
+  {
+   "chunk_id": "hdfc-defence::riskometer",
+   "content_hash": "sha256:99ea337fabe3a40ab0502955a0b685ce480b838be70a662c5cf8da6f39554356"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::benchmark",
+   "content_hash": "sha256:78fc92bb3be95e9fafa99d12f07e6df742d89a343c8efe0d2dc768acb14a03db"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::exit_load",
+   "content_hash": "sha256:1a7bdd06a8c856effa594b7872fe605a8c9df15446f562081fd1175ce68c6185"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::expense_ratio",
+   "content_hash": "sha256:b7c652979bd1bb66c3ad685b3135704098e60a5b708669ac611370df018bb97a"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::fund_managers",
+   "content_hash": "sha256:bef3f1748be056daa0bf5a3818dd8c6ce5e3e126ac9f09a5a2dd3f07bf288c98"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::launch_date",
+   "content_hash": "sha256:a94cc1bfd6a5d11922107c9007e0824b96b1600c857ab9e2dcc16a4f2b6919ff"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::lock_in",
+   "content_hash": "sha256:48325775eb6d7ee1f17a6c83c603a74d679937d5aaa978b559aec7b448a5e357"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::min_lumpsum",
+   "content_hash": "sha256:856aac85b77f6b781f4162c868ee27d1f6588c1d0cbae5d3e3c156e516fb6f1f"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::min_sip",
+   "content_hash": "sha256:a0fe072ec674fcd297214d7251092dfde30b47e7dc0dd7f2ca7d0052e65d687e"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::objective",
+   "content_hash": "sha256:1c474a8dda46738dc62c048a6d3856f2f0bc55d07e97acda129493647e265d9b"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::overview",
+   "content_hash": "sha256:941db97b8a0b4ebf7569d38635a7a54a7884fa176e7e4a95a3114f73bd008170"
+  },
+  {
+   "chunk_id": "hdfc-elss-tax-saver::riskometer",
+   "content_hash": "sha256:18d1463cdcb578153d786d07314693c7faee92b8e862dc0a6a80374a023b9e82"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::benchmark",
+   "content_hash": "sha256:8656ce2b347b4b43a52ee69a70361b1d6ef5098430f3199417e16e3cab3d9a49"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::exit_load",
+   "content_hash": "sha256:de8c74b176c8e752366898500e162c55d553043cbdaf0757a1fcf94f6f6c403e"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::expense_ratio",
+   "content_hash": "sha256:22832ba7ee181d98eae372f22b497048a67d91b117770bbb028f75988e3766b5"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::fund_managers",
+   "content_hash": "sha256:bc266292d3bd0a2196a62c5322d2ff17011e0ed6f7bccc3060ec88fd44e06926"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::launch_date",
+   "content_hash": "sha256:f89067c7aa2a26730d4663bb2579a30e2e73a1059cc790bb2d5b0fcc82804d8f"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::lock_in",
+   "content_hash": "sha256:57908b71da82cc03c5585af9b520eda5a1dae15f24e1ef00f6d1664151d432d6"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::min_lumpsum",
+   "content_hash": "sha256:f5e9e88eeda6d7bb456d732a5205dbd3f8420a94ef7efb7da3c1853750aa43c5"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::min_sip",
+   "content_hash": "sha256:84a94a4d918df45ebd89e9727c0dec256f484c5a7a626bd7b43aa5d6fbdff950"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::objective",
+   "content_hash": "sha256:f5dfefbd7ba8972333c180ea7ce887ebbcddd6979bc748ff5420ef2700bd45df"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::overview",
+   "content_hash": "sha256:1f988537df56bfcf2a436649f56ecdb7df575c354470b6d3e4b674c5cca6448c"
+  },
+  {
+   "chunk_id": "hdfc-large-cap::riskometer",
+   "content_hash": "sha256:de4cc2eae18581f3219f46204c9ceaf36c773483f25cd798c12c9b1dec82c88f"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::benchmark",
+   "content_hash": "sha256:17142213671d94d051078049340648d325367a0bfa3ea0e3a42e9df832ea415d"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::exit_load",
+   "content_hash": "sha256:31064d33462ad11f40589a4701cc2a5d915cd382831608c3cf320e5139b8ac92"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::expense_ratio",
+   "content_hash": "sha256:433ef52f85445c18125d6cf96516841fd55ae908f53f139fd1690db75120331d"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::fund_managers",
+   "content_hash": "sha256:ceaf819aed16c70a53b7897d4a516245d0398f288a4e0765e34e3e3e43bd6651"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::launch_date",
+   "content_hash": "sha256:9615e9969199b153cfad80e3ae104d700047c164a591932eca3ccc10fd4118ab"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::lock_in",
+   "content_hash": "sha256:b6d48b26d5dfd2a3b01fe8847aa424808403f0c7f3dff914bbdc4153d6926115"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::min_lumpsum",
+   "content_hash": "sha256:2a1ebded45c5c8a83103e77efff1be5fd56017e84375f14e10315da992de3416"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::min_sip",
+   "content_hash": "sha256:db943726173b1f4d891cf9b0f13c663ae35ad5bb29c9e9059a8a386a3db857f3"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::objective",
+   "content_hash": "sha256:9ac6121f6c942510c072742bd582bf9ac1452718ff600fe758900eb4bf340703"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::overview",
+   "content_hash": "sha256:1924df8d8ee5564c3a9596e66f55edcce8a320816114edbc2cbb83ab3168b573"
+  },
+  {
+   "chunk_id": "hdfc-mid-cap::riskometer",
+   "content_hash": "sha256:6e201a2f2c99c26e61911fc77158175945a4b91f4e7c10b45e164a594af120eb"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::benchmark",
+   "content_hash": "sha256:7be25d44217ec953ba26af45c91533ffa0d1bbeefdef786ef06bc4bb8f013334"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::exit_load",
+   "content_hash": "sha256:d705dec545df0f8c8d979cc79b8b3c327b3e15212ec942a485969779336bf8d0"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::expense_ratio",
+   "content_hash": "sha256:18f7fe5005bd2e5d562e31f0998e8fceb11ad33cb0b30ec1b3b7c127cdb23429"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::fund_managers",
+   "content_hash": "sha256:b47daa04560ae19bc5e3bf70d183dccf5d9257598b99c0bb7c1f7fbbc8680b55"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::launch_date",
+   "content_hash": "sha256:9436a344d9810f834d2713185dbe783784e9058654a7cd5e5acc979fe3fcbe57"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::lock_in",
+   "content_hash": "sha256:3d160ef7d0b4947a2cc9bd702457a3e2ca81300b6a6a113486900b60843bad2d"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::min_lumpsum",
+   "content_hash": "sha256:f9c9de25974c28481953695d40c54cbce15f32f5cb870bf2d1735d90c2f914bf"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::min_sip",
+   "content_hash": "sha256:df9af44caa2bdeaf6c98327c5f53a0eae41cbe0fa6674eb71178942a83e3f042"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::objective",
+   "content_hash": "sha256:e2c3a3cd48750c0fe9520efc772a28447c60ab17543105854071817e065d5e7e"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::overview",
+   "content_hash": "sha256:3fcc2cdfb00d31dcf5373839e0d21eadcc92b4ff958d398e6d3792f6d049977d"
+  },
+  {
+   "chunk_id": "hdfc-multi-cap::riskometer",
+   "content_hash": "sha256:ce51f7aa258016b003d9cde32599548375a485cc239f765aeb30473a38a288f4"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::benchmark",
+   "content_hash": "sha256:cf3967e38746591c5869158455fdcf5bce3c049ff2930879ce794a0845eb6ad9"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::exit_load",
+   "content_hash": "sha256:b699b93f0aed88f47503f52a548d4ad0d5c5c757952d736c3cc128cd0e35ab82"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::expense_ratio",
+   "content_hash": "sha256:8ffbbb4595f788e38c0c9d3874c764d79267974a6e1ce5025a66acc304c17e45"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::fund_managers",
+   "content_hash": "sha256:a4da76bc18d82afe1dbe7a469df052b253150d5e1ffa89f5f0a2dfcd03fad771"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::launch_date",
+   "content_hash": "sha256:8bfcec78835c3157c0f9390b67c5b743efca8084cbe7cdc52d98cb8e6bbebbd7"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::lock_in",
+   "content_hash": "sha256:93316becc5321ebe201fd407b92773f434089ebdda6e699df7334c97ade7d3d4"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::min_lumpsum",
+   "content_hash": "sha256:6d0fdcb6f260c06211c1ebeba1f61ea02c2a822a5c08b1486453929a56c749a1"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::min_sip",
+   "content_hash": "sha256:93c44e55f3f4bb1505f5330947ec8580d3cb1f4623f2bb46410a3c1779c5e87d"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::objective",
+   "content_hash": "sha256:30ef912cb844e82c6519c38b71a92422746533365e466b8315f19b2bf052dc90"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::overview",
+   "content_hash": "sha256:2fd3e52a44c90b2f057cafd5afa112b4a3036e7fea56fbdf955464b38fbcf913"
+  },
+  {
+   "chunk_id": "hdfc-pharma-and-healthcare::riskometer",
+   "content_hash": "sha256:6f4ffb7c5fff454cc133e446928878a0ec8c6bb793fe9a247c08fa73bf1e39cd"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::benchmark",
+   "content_hash": "sha256:d1fc406bc743ec277c444c6908d5bf8364402dee170c94071adc64bf1dd3cbfd"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::exit_load",
+   "content_hash": "sha256:84c753539848dcbaa4611fc81ee2cce499d7a50f57cdb955feababbad88d959a"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::expense_ratio",
+   "content_hash": "sha256:1241b090648e72781eded86f8d7fc84d9cae7be3e76a29aa1ffbb1b5ee5d54f5"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::fund_managers",
+   "content_hash": "sha256:579335c7ad89f8939aaaf18e93f1737248c07ae2e8f2687160f95f6e1f1f3f6a"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::launch_date",
+   "content_hash": "sha256:1d54c5b281b999d3b0241b972083610ca09f01caa61cb211c5dd118e92895747"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::lock_in",
+   "content_hash": "sha256:73044e4b53712356851e6e8155d96095d361ce7bb3129ef8868fb89452416fab"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::min_lumpsum",
+   "content_hash": "sha256:8ff58ede3447e0ee28e89d73ddbbd381b4a274d585b31ffb3cb49a73f9eae6b2"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::min_sip",
+   "content_hash": "sha256:26191ca5c759f58b928cc707273d21d90c514ce8b559244c1b233896955bfbe5"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::objective",
+   "content_hash": "sha256:21876f3e3d41749a5bc885a14eb602db1ba40694b84c8afebf4d5ed17ac71b4b"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::overview",
+   "content_hash": "sha256:82e243d399976de07d7f5b351d0e6cc19827e030a55ecca449aa495062425d5b"
+  },
+  {
+   "chunk_id": "hdfc-silver-etf-fof::riskometer",
+   "content_hash": "sha256:22abace488d58736444ce8225b568d51b15571c6a83bf893c8f6e9e331861e9d"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::benchmark",
+   "content_hash": "sha256:f535a55cac81a8ef8faf42eddcae8da2d11daf1bc171d94f427725990e68fe20"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::exit_load",
+   "content_hash": "sha256:1df8432b49677a402ba106f3142e82c5dddd07fd29a8bc620f68f5572bd2bfbe"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::expense_ratio",
+   "content_hash": "sha256:faa35f86ac835b3bb0ffe66ccc9715b2085cfd2b934e70534e3ad3b9681211ef"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::fund_managers",
+   "content_hash": "sha256:6aae0f2216302dbd8ddf9926eeaaa1c30ef213778acd486066db5b37ed28c755"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::launch_date",
+   "content_hash": "sha256:6a035ca6eca97ea36a1cdc8e1573a521b869748ad2f4416aabbb8b01a47ad98f"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::lock_in",
+   "content_hash": "sha256:1b9d88ea125a5c971179a5c7e63ca2496245dd7fdbeb5edaddd379f566c931b3"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::min_lumpsum",
+   "content_hash": "sha256:1888af5048796503470c982c836fcb47b2f4e17922ba93477018050ba356d73f"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::min_sip",
+   "content_hash": "sha256:0830b636770df2df09073a4e54c5b028ee7556d9f5449c4932ebf1d882824d9b"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::objective",
+   "content_hash": "sha256:772230e890cf02d311adb4207fd28b228706f9527cd643d5397f60739da313c6"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::overview",
+   "content_hash": "sha256:f6f18b45a8d73a3b26fd96727453a31c29ffd33a173f791d026c6587677b2a14"
+  },
+  {
+   "chunk_id": "hdfc-small-cap::riskometer",
+   "content_hash": "sha256:250f1d4db941567cd4b91b09b0a8907b9e321cf3ec5e0333a799710be8f2bee1"
+  },
+  {
+   "chunk_id": "kfintech-cas::section-1",
+   "content_hash": "sha256:58cf7129dc6eb3a7d46ace190d55b5e7d4bbef3f2ac033e6ff50ab633173b272"
+  }
+ ]
+}

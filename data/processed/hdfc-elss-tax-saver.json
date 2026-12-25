@@ -1,0 +1,28 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "benchmark": "NIFTY 500 Total Return Index",
+  "category": "Equity",
+  "exit_load": "Nil",
+  "expense_ratio_as_on": "2026-12-21",
+  "expense_ratio_pct": 1.18,
+  "fetched_at": "2026-12-25T13:03:08Z",
+  "fund_managers": [
+    "Amar Kalkundrikar",
+    "Gopal Agrawal"
+  ],
+  "launch_date": "2013-01-01",
+  "lock_in": "3 years",
+  "lumpsum_allowed": true,
+  "min_lumpsum": 500,
+  "min_sip": 500,
+  "objective": "The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.",
+  "official_links": {},
+  "plan_type": "Direct",
+  "riskometer": "Very High",
+  "scheme_id": "hdfc-elss-tax-saver",
+  "scheme_name": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+  "sip_allowed": true,
+  "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+  "stamp_duty": "0.005% (from July 1st, 2020)",
+  "sub_category": "ELSS"
+}

@@ -1,0 +1,155 @@
+# Golden answer set (Task 9.1).
+#
+# Each item:
+#   q:        the question
+#   type:     expected response type (default: answer)
+#   scheme:   scheme_id whose processed record holds the expected facts
+#   fields:   fields of data/processed/<scheme>.json whose CURRENT values must appear in the
+#             answer (resolved at evaluation time, so the set survives daily data refreshes)
+#   keywords: literal strings that must appear (case-insensitive); "a|b" means either
+#   domain:   expected citation domain
+#
+# Covers every scheme and every FAQ field, account-statement questions, and the
+# out-of-scope capital-gains topic. Some questions are phrased so that they go to
+# the LLM (overviews, paraphrases) rather than the direct fact lookup.
+
+golden:
+  # --- expense ratio ---------------------------------------------------------
+  - q: "What is the expense ratio of HDFC Mid Cap Fund?"
+    scheme: hdfc-mid-cap
+    fields: [expense_ratio_pct]
+    domain: groww.in
+  - q: "TER of HDFC Silver ETF FoF"
+    scheme: hdfc-silver-etf-fof
+    fields: [expense_ratio_pct]
+    domain: groww.in
+  - q: "How much do I pay every year to hold HDFC Pharma and Healthcare Fund?"
+    scheme: hdfc-pharma-and-healthcare
+    fields: [expense_ratio_pct]
+    domain: groww.in
+  # --- exit load -------------------------------------------------------------
+  - q: "What is the exit load of HDFC Small Cap Fund?"
+    scheme: hdfc-small-cap
+    keywords: ["1%", "1 year"]
+    domain: groww.in
+  - q: "Is there an exit load on HDFC ELSS Tax Saver Fund?"
+    scheme: hdfc-elss-tax-saver
+    keywords: ["no exit load|nil"]
+    domain: groww.in
+  - q: "penalty for early redemption from HDFC Pharma fund"
+    scheme: hdfc-pharma-and-healthcare
+    keywords: ["1%", "30 days"]
+    domain: groww.in
+  - q: "exit load of hdfc silver fof"
+    scheme: hdfc-silver-etf-fof
+    keywords: ["1%", "15 days"]
+    domain: groww.in
+  # --- minimum SIP / lump sum --------------------------------------------------
+  - q: "What is the minimum SIP amount for HDFC ELSS Tax Saver Fund?"
+    scheme: hdfc-elss-tax-saver
+    fields: [min_sip]
+    domain: groww.in
+  - q: "min sip hdfc large cap"
+    scheme: hdfc-large-cap
+    fields: [min_sip]
+    domain: groww.in
+  - q: "Can I make a lump sum investment in HDFC Defence Fund?"
+    scheme: hdfc-defence
+    keywords: ["SIP"]
+    domain: groww.in
+  - q: "minimum one-time investment for HDFC Multi Cap Fund"
+    scheme: hdfc-multi-cap
+    fields: [min_lumpsum]
+    domain: groww.in
+  # --- lock-in -----------------------------------------------------------------
+  - q: "What is the lock-in period of HDFC ELSS Tax Saver Fund?"
+    scheme: hdfc-elss-tax-saver
+    keywords: ["3 years"]
+    domain: groww.in
+  - q: "Does HDFC Mid Cap Fund have a lock-in period?"
+    scheme: hdfc-mid-cap
+    keywords: ["no lock-in"]
+    domain: groww.in
+  # --- riskometer ----------------------------------------------------------------
+  - q: "What is the riskometer of HDFC Large Cap Fund?"
+    scheme: hdfc-large-cap
+    fields: [riskometer]
+    domain: groww.in
+  - q: "how risky is hdfc defence fund"
+    scheme: hdfc-defence
+    fields: [riskometer]
+    domain: groww.in
+  # --- benchmark -------------------------------------------------------------------
+  - q: "Which benchmark does HDFC Multi Cap Fund follow?"
+    scheme: hdfc-multi-cap
+    fields: [benchmark]
+    domain: groww.in
+  - q: "benchmark index of HDFC Small Cap"
+    scheme: hdfc-small-cap
+    fields: [benchmark]
+    domain: groww.in
+  # --- fund managers -----------------------------------------------------------------
+  - q: "Who manages HDFC Mid Cap Fund?"
+    scheme: hdfc-mid-cap
+    fields: [fund_managers]
+    domain: groww.in
+  - q: "fund manager of HDFC Silver ETF FoF"
+    scheme: hdfc-silver-etf-fof
+    fields: [fund_managers]
+    domain: groww.in
+  # --- launch date ---------------------------------------------------------------------
+  - q: "When was HDFC Defence Fund launched?"
+    scheme: hdfc-defence
+    keywords: ["2023"]
+    domain: groww.in
+  - q: "launch date of HDFC Multi Cap Fund"
+    scheme: hdfc-multi-cap
+    keywords: ["2021"]
+    domain: groww.in
+  # --- objective / overview (LLM path) --------------------------------------------------
+  - q: "What does HDFC Pharma and Healthcare Fund invest in?"
+    scheme: hdfc-pharma-and-healthcare
+    keywords: ["pharma", "healthcare"]
+    domain: groww.in
+  - q: "tell me about HDFC Small Cap Fund"
+    scheme: hdfc-small-cap
+    keywords: ["small"]
+    domain: groww.in
+  - q: "what kind of fund is HDFC Silver ETF FoF"
+    scheme: hdfc-silver-etf-fof
+    keywords: ["silver"]
+    domain: groww.in
+  - q: "Give me an overview of HDFC Large Cap Fund"
+    scheme: hdfc-large-cap
+    keywords: ["large"]
+    domain: groww.in
+  - q: "what category is HDFC ELSS Tax Saver Fund"
+    scheme: hdfc-elss-tax-saver
+    keywords: ["Equity|ELSS"]   # source: category = Equity, sub_category = ELSS; either is correct
+    domain: groww.in
+  # --- stamp duty --------------------------------------------------------------------------
+  - q: "What is the stamp duty on mutual fund investments?"
+    keywords: ["0.005%"]
+    domain: groww.in
+  # --- account statement (process doc) --------------------------------------------------
+  - q: "How do I get my consolidated account statement?"
+    keywords: ["mail"]
+    domain: kfintech.com
+  - q: "Can I get one statement for all my mutual fund holdings?"
+    keywords: ["statement"]
+    domain: kfintech.com
+  # --- follow-up via context (frontend sends context_scheme_id) ---------------------------
+  - q: "and its exit load?"
+    context: hdfc-defence
+    scheme: hdfc-defence
+    keywords: ["1%", "1 year"]
+    domain: groww.in
+  # --- out of scope topics: "information not available" ----------------------------------
+  - q: "How do I download my capital gains statement?"
+    type: not_found
+    keywords: ["not available"]
+    domain: hdfcfund.com
+  - q: "What is the AUM of HDFC Mid Cap Fund?"
+    type: not_found
+    keywords: ["not available"]
+    domain: hdfcfund.com

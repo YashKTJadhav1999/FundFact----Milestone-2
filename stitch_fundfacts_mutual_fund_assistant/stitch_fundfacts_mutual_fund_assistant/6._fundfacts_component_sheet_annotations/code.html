@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FundFacts — Component Sheet &amp; Accessibility Annotations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-muted': '#475569',
+        'light-on-surface-subtle': '#627188',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'light-primary': '#1E3A5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#172E4D',
+        'light-teal': '#0F766E',
+        'light-on-teal': '#FFFFFF',
+        'light-teal-container': '#F0FDFA',
+        'light-on-teal-container': '#0F766E',
+        'light-teal-border': '#99F6E4',
+        'light-caution-container': '#FEF3C7',
+        'light-on-caution-container': '#B45309',
+        'light-caution-border': '#FDE68A',
+        'light-caution-soft-container': '#FFFBEB',
+        'light-on-caution-soft-container': '#92400E',
+        'light-caution-soft-border': '#FDE68A',
+        'light-pii-container': '#FEE2E2',
+        'light-on-pii-container': '#B91C1C',
+        'light-pii-border': '#FECACA',
+        'dark-surface': '#0F172A',
+        'dark-surface-card': '#1E293B',
+        'dark-surface-subtle': '#162032',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-muted': '#CBD5E1',
+        'dark-on-surface-subtle': '#94A3B8',
+        'dark-border': '#334155',
+        'dark-border-strong': '#475569',
+        'dark-primary': '#2A4D7A',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-hover': '#355E94',
+        'dark-teal': '#2DD4BF',
+        'dark-on-teal': '#042F2E',
+        'dark-teal-container': '#0F2E2B',
+        'dark-on-teal-container': '#5EEAD4',
+        'dark-teal-border': '#115E59',
+        'dark-caution-container': '#2D1E07',
+        'dark-on-caution-container': '#FCD34D',
+        'dark-caution-border': '#78350F',
+        'dark-caution-soft-container': '#261A08',
+        'dark-on-caution-soft-container': '#FDE68A',
+        'dark-caution-soft-border': '#78350F',
+        'dark-pii-container': '#3B1115',
+        'dark-on-pii-container': '#FCA5A5',
+        'dark-pii-border': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'caption-xs': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-2xl">
+
+  <div class="max-w-5xl mx-auto flex flex-col gap-3xl">
+    <!-- Sheet Header -->
+    <div class="border-b border-light-border pb-lg flex flex-wrap items-baseline justify-between gap-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">FundFacts Component Sheet</h1>
+        <p class="font-body text-body-md text-light-on-surface-muted mt-xs">
+          All UI primitives, 11 assistant response types, input states, error/loading states, and accessibility annotations.
+        </p>
+      </div>
+      <span class="font-caption text-caption-xs text-light-on-surface-subtle tabular-nums">Max content width: 760px · Body: 16px / 1.5 · Radii: 12px cards, 999px chips</span>
+    </div>
+
+    <!-- 1. Header, Disclaimer Badge, Chips, User Bubble, Footer -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-title text-title-md text-light-on-surface">1. Chrome, Badges, Chips &amp; Bubbles</h2>
+
+      <!-- Header -->
+      <div class="rounded-card bg-light-surface-card border border-light-border px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-start gap-sm">
+          <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-primary text-light-on-primary shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">FundFacts</div>
+            <p class="font-body text-caption-xs text-light-on-surface-muted">HDFC Mutual Fund scheme facts from official sources</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-md">
+          <span title="Facts-only. No investment advice." class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-light-surface-subtle text-light-primary border border-light-border">
+            <svg class="w-3.5 h-3.5 text-light-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span class="font-label text-label-sm">Facts-only. No investment advice.</span>
+          </span>
+          <button type="button" class="px-sm py-xs rounded-DEFAULT text-light-primary hover:bg-light-surface-subtle font-label text-label-md">New chat</button>
+        </div>
+      </div>
+
+      <!-- Chips & User Bubble Row -->
+      <div class="flex flex-wrap items-center gap-lg">
+        <button type="button" class="inline-flex items-center px-lg py-sm rounded-pill bg-light-surface-card text-light-on-surface border border-light-border ring-2 ring-light-primary ring-offset-2 font-label text-label-md">
+          Example chip (focused)
+        </button>
+        <span class="inline-flex items-center px-md py-xs rounded-pill bg-light-surface-subtle text-light-on-surface-muted border border-light-border font-caption text-caption-xs">
+          HDFC Mid Cap Fund (scheme tag)
+        </span>
+        <a href="https://groww.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-light-teal-container text-light-on-teal-container border border-light-teal-border font-label text-label-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Source: groww.in · HDFC Mid Cap Fund</span>
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+        </a>
+        <div class="rounded-card bg-light-primary text-light-on-primary px-lg py-md shadow-sm font-body text-body-md">
+          User message bubble
+        </div>
+      </div>
+
+      <!-- Footer Line -->
+      <div class="rounded-card bg-light-surface-card border border-light-border px-lg py-md">
+        <p class="font-caption text-caption-xs text-light-on-surface-subtle">
+          Facts-only. No investment advice. · Sources: scheme pages, AMFI, SEBI, KFintech · Answers may lag official disclosures by a day.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. All Assistant Response Types (including Longer Fact & Service Unavailable) -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-title text-title-md text-light-on-surface">2. Assistant Card Variants (All 11 Types)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <!-- Longer Fact Answer -->
+        <article class="rounded-card bg-light-surface-card border border-light-border p-lg shadow-sm flex flex-col gap-md">
+          <div class="inline-flex items-center gap-xs self-start px-sm py-xs rounded-pill bg-light-teal-container text-light-on-teal-container">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span class="font-label text-label-sm">Fact (Longer 3-sentence)</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface tabular-nums">
+            HDFC Small Cap Fund is a small-cap equity scheme from HDFC Mutual Fund (Direct Plan, Growth option). It aims for long-term capital appreciation by investing mainly in small-cap companies. Its benchmark is the BSE 250 SmallCap Total Return Index (TRI) and its riskometer is Very High.
+          </p>
+          <div>
+            <a href="https://groww.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-light-teal-container text-light-on-teal-container border border-light-teal-border font-label text-label-sm">
+              <span>Source: groww.in · HDFC Small Cap Fund</span>
+            </a>
+          </div>
+          <footer class="pt-xs border-t border-light-border">
+            <span class="font-caption text-caption-xs text-light-on-surface-subtle tabular-nums">Last updated from sources: 25 Dec 2026</span>
+          </footer>
+        </article>
+
+        <!-- Service Unavailable -->
+        <article class="rounded-card bg-light-surface-card border border-light-border p-lg shadow-sm flex flex-col gap-md">
+          <div class="inline-flex items-center gap-xs self-start px-sm py-xs rounded-pill bg-light-surface-subtle text-light-on-surface-muted">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            <span class="font-label text-label-sm">Temporarily unavailable</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface">
+            I can&#39;t look this up right now because my data is temporarily unavailable. Please try again shortly or check the official HDFC Mutual Fund website.
+          </p>
+          <div class="flex flex-wrap items-center gap-sm">
+            <a href="https://hdfcfund.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-light-teal-container text-light-on-teal-container border border-light-teal-border font-label text-label-sm">
+              <span>Source: hdfcfund.com</span>
+            </a>
+            <button type="button" class="inline-flex items-center px-md py-xs rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-sm">Try again</button>
+          </div>
+          <footer class="pt-xs border-t border-light-border">
+            <span class="font-caption text-caption-xs text-light-on-surface-subtle tabular-nums">Last updated from sources: 25 Dec 2026</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Input Bar States (Empty, Typing, Too Long 512/500, PII Warning, Disabled) -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-title text-title-md text-light-on-surface">3. Input Bar States, Toast, Skeleton &amp; Network Error</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <!-- Typing / Active -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-subtle">Typing (active send)</span>
+          <div class="rounded-card bg-light-surface-card border border-light-primary ring-1 ring-light-primary p-md shadow-sm flex items-end gap-md">
+            <textarea rows="2" class="w-full resize-none border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface focus:ring-0">What is the exit load of HDFC Mid Cap Fund?</textarea>
+            <div class="flex items-center gap-md shrink-0">
+              <span class="font-caption text-caption-xs text-light-on-surface-subtle tabular-nums">45 / 500</span>
+              <button type="button" aria-label="Send question" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Too Long (512 / 500) -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-caution-container">Too Long (512 / 500 — blocked)</span>
+          <div class="rounded-card bg-light-surface-card border border-light-caution-border p-md shadow-sm flex items-end gap-md">
+            <textarea rows="2" aria-invalid="true" class="w-full resize-none border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface focus:ring-0">Long question exceeding five hundred characters…</textarea>
+            <div class="flex items-center gap-md shrink-0">
+              <span class="font-label text-label-sm text-light-on-caution-container tabular-nums">512 / 500</span>
+              <button type="button" disabled aria-label="Send question" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-surface-subtle text-light-on-surface-subtle border border-light-border cursor-not-allowed">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <span class="font-caption text-caption-xs text-light-on-caution-container">Please keep questions under 500 characters.</span>
+        </div>
+
+        <!-- Toast (HTTP 429) & Network Error -->
+        <div class="flex flex-col gap-md">
+          <div role="status" aria-live="polite" class="inline-flex items-center gap-md px-lg py-md rounded-card bg-light-caution-container text-light-on-caution-container border border-light-caution-border shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+            <span class="font-body text-body-sm">You&#39;re asking quickly! Please wait a few seconds and try again.</span>
+          </div>
+
+          <div class="rounded-card bg-light-surface-card border border-light-border p-md shadow-sm flex items-center justify-between gap-md">
+            <span class="font-body text-body-sm text-light-on-surface">Couldn&#39;t reach the server. Check your connection and try again.</span>
+            <button type="button" class="px-md py-xs rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Retry</button>
+          </div>
+        </div>
+
+        <!-- Skeleton Loader -->
+        <div role="status" aria-label="Checking official sources" class="rounded-card bg-light-surface-card border border-light-border p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center gap-sm text-light-on-surface-muted">
+            <div class="inline-flex items-center gap-xs" aria-hidden="true">
+              <span class="w-2 h-2 rounded-pill bg-light-teal"></span>
+              <span class="w-2 h-2 rounded-pill bg-light-teal"></span>
+              <span class="w-2 h-2 rounded-pill bg-light-teal"></span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-muted">Checking official sources…</span>
+          </div>
+          <div class="flex flex-col gap-sm" aria-hidden="true">
+            <div class="h-4 w-5/6 rounded-sm bg-light-surface-subtle"></div>
+            <div class="h-4 w-2/3 rounded-sm bg-light-surface-subtle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Accessibility & Behaviour Annotations -->
+    <section class="rounded-card bg-light-surface-card border border-light-border p-lg flex flex-col gap-sm">
+      <h2 class="font-title text-title-md text-light-on-surface">4. Accessibility &amp; Compliance Annotations</h2>
+      <ul class="list-disc pl-xl font-body text-body-sm text-light-on-surface-muted flex flex-col gap-xs">
+        <li>Example and scheme chips are real <code>&lt;button&gt;</code> elements with visible <code>focus-visible</code> rings, operable with Enter/Space.</li>
+        <li>Conversation container carries <code>aria-live=&#34;polite&#34;</code> so new assistant cards are announced politely to screen readers.</li>
+        <li>Input textarea has a visually hidden <code>&lt;label class=&#34;sr-only&#34;&gt;Your question&lt;/label&gt;</code>.</li>
+        <li>Source links open in a new tab (<code>target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;</code>) with an external-link icon and domain + label text.</li>
+        <li>Every response type pairs colour with an explicit text label and outline SVG icon—never colour alone.</li>
+        <li>Zero charts, return numbers, &#34;best fund&#34; lists, ratings, stars, or AMC/broker branding anywhere in the UI.</li>
+      </ul>
+    </section>
+  </div>
+
+
+
+</body></html>

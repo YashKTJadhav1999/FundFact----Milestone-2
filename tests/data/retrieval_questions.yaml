@@ -1,0 +1,166 @@
+# Labelled retrieval questions (Task 2.4; reused for filtered/hybrid evaluation in Phase 3).
+# expected: chunk_id that must appear in the top 3.
+# scheme:   scheme_id the resolver should find (null = none named).
+# Seeded from the Task 2.1 embedding benchmark (2026-12-25).
+
+answerable:
+  - q: "What is the expense ratio of HDFC Mid Cap Fund?"
+    expected: hdfc-mid-cap::expense_ratio
+    scheme: hdfc-mid-cap
+  - q: "TER of hdfc small cap"
+    expected: hdfc-small-cap::expense_ratio
+    scheme: hdfc-small-cap
+  - q: "how much does HDFC Large Cap charge as expense ratio"
+    expected: hdfc-large-cap::expense_ratio
+    scheme: hdfc-large-cap
+  - q: "silver etf fof expense ratio"
+    expected: hdfc-silver-etf-fof::expense_ratio
+    scheme: hdfc-silver-etf-fof
+  - q: "annual fees of hdfc multicap fund"
+    expected: hdfc-multi-cap::expense_ratio
+    scheme: hdfc-multi-cap
+  - q: "exit load for HDFC Mid Cap Fund"
+    expected: hdfc-mid-cap::exit_load
+    scheme: hdfc-mid-cap
+  - q: "is there any charge if I redeem HDFC Pharma fund early"
+    expected: hdfc-pharma-and-healthcare::exit_load
+    scheme: hdfc-pharma-and-healthcare
+  - q: "withdrawal penalty silver fof"
+    expected: hdfc-silver-etf-fof::exit_load
+    scheme: hdfc-silver-etf-fof
+  - q: "Does HDFC ELSS Tax Saver have an exit load?"
+    expected: hdfc-elss-tax-saver::exit_load
+    scheme: hdfc-elss-tax-saver
+  - q: "exit laod hdfc defence fund"
+    expected: hdfc-defence::exit_load
+    scheme: hdfc-defence
+  - q: "minimum SIP amount for HDFC Small Cap"
+    expected: hdfc-small-cap::min_sip
+    scheme: hdfc-small-cap
+  - q: "what is the smallest monthly SIP in HDFC ELSS"
+    expected: hdfc-elss-tax-saver::min_sip
+    scheme: hdfc-elss-tax-saver
+  - q: "min sip hdfc largecap"
+    expected: hdfc-large-cap::min_sip
+    scheme: hdfc-large-cap
+  - q: "minimum lumpsum investment HDFC Mid Cap"
+    expected: hdfc-mid-cap::min_lumpsum
+    scheme: hdfc-mid-cap
+  - q: "can I invest a one-time amount in HDFC Defence Fund"
+    expected: hdfc-defence::min_lumpsum
+    scheme: hdfc-defence
+  - q: "minimum one time investment for hdfc multi cap"
+    expected: hdfc-multi-cap::min_lumpsum
+    scheme: hdfc-multi-cap
+  - q: "What is the lock-in period of HDFC ELSS Tax Saver Fund?"
+    expected: hdfc-elss-tax-saver::lock_in
+    scheme: hdfc-elss-tax-saver
+  - q: "ELSS lock in period"
+    expected: hdfc-elss-tax-saver::lock_in
+    scheme: hdfc-elss-tax-saver
+  - q: "is there a lock-in for HDFC Mid Cap Fund"
+    expected: hdfc-mid-cap::lock_in
+    scheme: hdfc-mid-cap
+  - q: "how long is my money locked in hdfc small cap"
+    expected: hdfc-small-cap::lock_in
+    scheme: hdfc-small-cap
+  - q: "riskometer of HDFC Large Cap Fund"
+    expected: hdfc-large-cap::riskometer
+    scheme: hdfc-large-cap
+  - q: "how risky is hdfc defence fund"
+    expected: hdfc-defence::riskometer
+    scheme: hdfc-defence
+  - q: "risk level silver etf fof"
+    expected: hdfc-silver-etf-fof::riskometer
+    scheme: hdfc-silver-etf-fof
+  - q: "benchmark of HDFC Mid Cap Fund"
+    expected: hdfc-mid-cap::benchmark
+    scheme: hdfc-mid-cap
+  - q: "which index does HDFC Multi Cap track"
+    expected: hdfc-multi-cap::benchmark
+    scheme: hdfc-multi-cap
+  - q: "benchmark index for hdfc pharma and healthcare"
+    expected: hdfc-pharma-and-healthcare::benchmark
+    scheme: hdfc-pharma-and-healthcare
+  - q: "what is the TRI of hdfc small cap"
+    expected: hdfc-small-cap::benchmark
+    scheme: hdfc-small-cap
+  - q: "who manages HDFC Mid Cap Fund"
+    expected: hdfc-mid-cap::fund_managers
+    scheme: hdfc-mid-cap
+  - q: "fund manager of hdfc elss"
+    expected: hdfc-elss-tax-saver::fund_managers
+    scheme: hdfc-elss-tax-saver
+  - q: "who runs the HDFC Silver ETF FoF"
+    expected: hdfc-silver-etf-fof::fund_managers
+    scheme: hdfc-silver-etf-fof
+  - q: "when was HDFC Defence Fund launched"
+    expected: hdfc-defence::launch_date
+    scheme: hdfc-defence
+  - q: "launch date of hdfc multi cap fund"
+    expected: hdfc-multi-cap::launch_date
+    scheme: hdfc-multi-cap
+  - q: "inception date HDFC Pharma and Healthcare"
+    expected: hdfc-pharma-and-healthcare::launch_date
+    scheme: hdfc-pharma-and-healthcare
+  - q: "what does HDFC Defence Fund invest in"
+    expected: hdfc-defence::objective
+    scheme: hdfc-defence
+  - q: "investment objective of HDFC Large Cap Fund"
+    expected: hdfc-large-cap::objective
+    scheme: hdfc-large-cap
+  - q: "goal of the hdfc silver fof"
+    expected: hdfc-silver-etf-fof::objective
+    scheme: hdfc-silver-etf-fof
+  - q: "tell me about HDFC Small Cap Fund"
+    expected: hdfc-small-cap::overview
+    scheme: hdfc-small-cap
+  - q: "what kind of fund is HDFC Pharma and Healthcare"
+    expected: hdfc-pharma-and-healthcare::overview
+    scheme: hdfc-pharma-and-healthcare
+  - q: "what category is hdfc elss tax saver"
+    expected: hdfc-elss-tax-saver::overview
+    scheme: hdfc-elss-tax-saver
+  - q: "What is the stamp duty on mutual fund purchase?"
+    expected: general::stamp_duty
+    scheme: null
+  - q: "stamp duty for HDFC Mid Cap"
+    expected: general::stamp_duty
+    scheme: hdfc-mid-cap
+  - q: "How do I get my consolidated account statement?"
+    expected: kfintech-cas::section-1
+    scheme: null
+  - q: "how to download CAS statement on email"
+    expected: kfintech-cas::section-1
+    scheme: null
+  - q: "I want a statement of all my mutual fund holdings"
+    expected: kfintech-cas::section-1
+    scheme: null
+
+# The corpus cannot answer these. Scheme-named ones still match that scheme's
+# overview strongly; only off-topic ones are expected below RETRIEVAL_MIN_SCORE.
+unanswerable:
+  - q: "What is the NAV of HDFC Mid Cap today?"
+    scheme: hdfc-mid-cap
+    off_topic: false
+  - q: "How do I change my bank account in my folio?"
+    scheme: null
+    off_topic: true
+  - q: "What is the AUM of HDFC Small Cap?"
+    scheme: hdfc-small-cap
+    off_topic: false
+  - q: "Who is the CEO of HDFC AMC?"
+    scheme: null
+    off_topic: true
+  - q: "What is the weather in Mumbai?"
+    scheme: null
+    off_topic: true
+  - q: "How do I update my KYC?"
+    scheme: null
+    off_topic: true
+  - q: "What are the top holdings of HDFC Large Cap?"
+    scheme: hdfc-large-cap
+    off_topic: false
+  - q: "Can NRIs invest in HDFC ELSS?"
+    scheme: hdfc-elss-tax-saver
+    off_topic: false

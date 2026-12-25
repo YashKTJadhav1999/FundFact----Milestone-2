@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Raw scraped pages (latest kept as a CI artifact instead)
+data/raw/*
+!data/raw/.gitkeep
+
+# Runtime state
+threads.db
+
+# Model caches
+.cache/
+models/
+fastembed_cache/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Personal working notes (not part of the product)
+Milestone RAG .docx

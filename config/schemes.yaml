@@ -1,0 +1,45 @@
+# Canonical scheme list and aliases for query resolution (architecture.md §7.3).
+# Pinned schemes only. The ELSS scheme and other HDFC schemes found through the
+# Groww collection pages are added in Phase 1.
+#
+# Aliases are matched on lowercased, punctuation-stripped text. Keep them
+# specific enough that generic phrases ("what is a mid cap fund?") are handled
+# deliberately by the resolver tests in Phase 3.
+
+schemes:
+  - id: hdfc-mid-cap
+    name: HDFC Mid Cap Fund Direct Growth
+    aliases: ["hdfc mid cap", "hdfc midcap", "hdfc mid-cap", "mid cap fund", "midcap fund"]
+
+  - id: hdfc-small-cap
+    name: HDFC Small Cap Fund Direct Growth
+    aliases: ["hdfc small cap", "hdfc smallcap", "hdfc small-cap", "small cap fund", "smallcap fund"]
+
+  - id: hdfc-large-cap
+    name: HDFC Large Cap Fund Direct Growth
+    aliases: ["hdfc large cap", "hdfc largecap", "hdfc large-cap", "large cap fund", "largecap fund", "hdfc top 100"]
+
+  - id: hdfc-silver-etf-fof
+    name: HDFC Silver ETF FoF Direct Growth
+    aliases: ["hdfc silver", "silver etf", "silver fof", "silver etf fof", "silver fund"]
+
+  - id: hdfc-multi-cap
+    name: HDFC Multi Cap Fund Direct Growth
+    aliases: ["hdfc multi cap", "hdfc multicap", "hdfc multi-cap", "multi cap fund", "multicap fund"]
+
+  # Found through the Groww collection pages (Phase 1, Task 1.1). Kept here for
+  # query resolution; whether they stay in the corpus is decided by D4 (Phase 6).
+  - id: hdfc-elss-tax-saver
+    name: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    discovered: true
+    aliases: ["hdfc elss", "hdfc elss tax saver", "hdfc tax saver", "hdfc taxsaver", "elss fund", "tax saver fund"]
+
+  - id: hdfc-defence
+    name: HDFC Defence Fund Direct Growth
+    discovered: true
+    aliases: ["hdfc defence", "hdfc defense", "defence fund", "defense fund"]
+
+  - id: hdfc-pharma-and-healthcare
+    name: HDFC Pharma And Healthcare Fund Direct Growth
+    discovered: true
+    aliases: ["hdfc pharma", "hdfc healthcare", "hdfc pharma and healthcare", "pharma fund", "healthcare fund"]
