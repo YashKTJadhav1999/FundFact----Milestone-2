@@ -1,0 +1,6 @@
+# Vercel only needs the frontend; keep the Python backend, data and docs out of the upload.
+.venv
+.cache
+data/raw
+**/__pycache__
+stitch_fundfacts_mutual_fund_assistant

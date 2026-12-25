@@ -93,3 +93,14 @@ def test_smoke_test_reports_unreachable_backend_without_crashing():
     smoke = Smoke("http://x", client=httpx.Client(transport=httpx.MockTransport(down)))
     assert smoke.run() is False
     assert any("not JSON" in d for ok, _, d in smoke.results if not ok)
+
+
+def test_root_vercel_config_builds_web_and_matches_web_config():
+    """Vercel uses ./vercel.json when the project's Root Directory is the repo root (the first deploy
+    did that and served NOT_FOUND), and web/vercel.json when Root Directory is `web`. Both must agree."""
+    root = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
+    web = json.loads((PROJECT_ROOT / "web" / "vercel.json").read_text(encoding="utf-8"))
+    assert root["outputDirectory"] == "web/dist"
+    assert "--prefix web" in root["installCommand"] and "--prefix web" in root["buildCommand"]
+    assert root["rewrites"] == web["rewrites"] and root["headers"] == web["headers"]
+    assert "RAILWAY-DOMAIN" not in json.dumps(root)

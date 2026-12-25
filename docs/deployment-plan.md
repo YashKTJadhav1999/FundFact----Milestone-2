@@ -22,7 +22,7 @@ flowchart LR
 |---|---|---|
 | Source | GitHub repo, branch `main` | same repo, branch `main` |
 | Root directory | repo root (`/`) | `web` |
-| Config file | `railway.json` | `web/vercel.json` |
+| Config file | `railway.json` | `vercel.json` at the repo root (builds `web/`, serves `web/dist`), or `web/vercel.json` if Root Directory is set to `web`. The two are kept identical; a test checks this. |
 | Builder | Railpack: Python version from `.python-version` (3.12); installs `requirements.txt` | Framework preset **Vite** |
 | Build command | `python -m scripts.prefetch_model` (downloads the ~65 MB embedding model into the image and checks it matches `index/manifest.json`) | `npm ci` then `npm run build`. The build first runs `scripts/check-vercel.mjs`, which **fails the build while the `/api` rewrite still points at the placeholder domain**. |
 | Start / output | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log` | `dist/` |
@@ -126,3 +126,13 @@ It uses at most 1 LLM call. Then, in a browser:
 - [ ] Vercel sends `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY` and `Permissions-Policy` (`vercel.json`).
 - [ ] The API returns JSON errors only (no stack traces), has a per-IP chat limit of 10/min and no access log. PII is never logged or stored.
 - [ ] No HDFC, Groww or bank branding anywhere; the disclaimer is always visible.
+
+## 8. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| Vercel shows **404 NOT_FOUND** although the deployment "succeeded" (seen 2026-12-26) | The project's Root Directory was the repo root, so Vercel built the Python backend and served no `index.html`. **Fix:** the root-level `vercel.json` now builds `web/` and serves `web/dist`. Setting Root Directory to `web` in Vercel also works; `web/vercel.json` is then used. |
+| Vercel build fails: "set the /api rewrite destination to your Railway domain" | `web/vercel.json` still has the `RAILWAY-DOMAIN` placeholder. Put the real Railway domain in both `vercel.json` files. |
+| Chat shows "Couldn't reach the server" on the deployed site | The Railway service is down or the rewrite domain is wrong. Check `https://<railway-domain>/api/health`. |
+| Open questions always start with "I can't give a specific answer right now…" | `GROQ_API_KEY` is not set on Railway (`/api/health` → `llm.configured: false`), or Groq is rate-limiting. |
+| `*-<team>.vercel.app` URLs ask for a Vercel login | Vercel Deployment Protection covers preview and team URLs. The production domain `https://<project>.vercel.app` is public. |
