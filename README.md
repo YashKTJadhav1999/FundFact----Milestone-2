@@ -90,7 +90,7 @@ flowchart LR
 - **Budget-aware LLM use.** A rate limiter keeps calls under the Groq free tier (25 RPM / 7K TPM / 950 RPD / 190K TPD budgets). Measured cost is about 330–500 tokens per call. Repeated questions come from a 24 h response cache.
 
 **Stack:**
-- **Backend:** Python 3.11+, FastAPI, fastembed (ONNX), faiss-cpu, rapidfuzz, Groq SDK.
+- **Backend:** Python 3.12+, FastAPI, fastembed (ONNX), faiss-cpu, rapidfuzz, Groq SDK.
 - **Frontend:** React 19 + Vite + TypeScript.
 
 ---
@@ -98,7 +98,7 @@ flowchart LR
 ## 3. Setup
 
 **Prerequisites:**
-- Python **3.11 or newer** (developed on 3.12).
+- Python **3.12 or newer** (the pinned numpy 2.5 needs 3.12).
 - Node.js **20.19+ or 22.12+** (needed by Vite 8).
 - A free **Groq API key** (https://console.groq.com). Optional: without it, open questions get an extractive answer instead of an LLM one.
 

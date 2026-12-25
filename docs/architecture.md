@@ -82,7 +82,7 @@ flowchart LR
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Language (backend + pipeline) | Python 3.11 | One language for scraping, embeddings, and API |
+| Language (backend + pipeline) | Python 3.12 | One language for scraping, embeddings, and API |
 | HTTP fetching | `httpx` with retries and backoff | Async, timeouts, HTTP/2 |
 | HTML parsing | `selectolax` or `BeautifulSoup` | Pull the `__NEXT_DATA__` JSON and visible text |
 | Data models | `pydantic` v2 | Validated schemas for scheme facts, chunks, API I/O |
@@ -701,7 +701,7 @@ jobs:
     permissions: { contents: write }
     concurrency: { group: ingest, cancel-in-progress: false }
     steps:
-      - checkout → setup Python 3.11 (pip cache) → cache fastembed model
+      - checkout → setup Python 3.12 (pip cache) → cache fastembed model
       - python -m pipeline.run
       - pytest tests/pipeline -q          # validation gate
       - if git diff --quiet data/processed index → exit (no change)
