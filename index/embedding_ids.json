@@ -60,7 +60,7 @@
   },
   {
    "chunk_id": "hdfc-elss-tax-saver::expense_ratio",
-   "content_hash": "sha256:b7c652979bd1bb66c3ad685b3135704098e60a5b708669ac611370df018bb97a"
+   "content_hash": "sha256:1c9dd29eaeb23233b262c3d03678606a870232df2d1404d27d01b7911524c036"
   },
   {
    "chunk_id": "hdfc-elss-tax-saver::fund_managers",
@@ -192,7 +192,7 @@
   },
   {
    "chunk_id": "hdfc-multi-cap::expense_ratio",
-   "content_hash": "sha256:18f7fe5005bd2e5d562e31f0998e8fceb11ad33cb0b30ec1b3b7c127cdb23429"
+   "content_hash": "sha256:678abe3038eb842c92e205015e9db89688d89d7d95257201fcf75b6a33f06e89"
   },
   {
    "chunk_id": "hdfc-multi-cap::fund_managers",
