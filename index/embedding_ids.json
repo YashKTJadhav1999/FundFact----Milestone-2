@@ -104,7 +104,7 @@
   },
   {
    "chunk_id": "hdfc-large-cap::expense_ratio",
-   "content_hash": "sha256:22832ba7ee181d98eae372f22b497048a67d91b117770bbb028f75988e3766b5"
+   "content_hash": "sha256:4b6420e8f5e21b7f7799807ec8615d1e58c0eaef20e6b954b462f9eb02933357"
   },
   {
    "chunk_id": "hdfc-large-cap::fund_managers",
@@ -148,7 +148,7 @@
   },
   {
    "chunk_id": "hdfc-mid-cap::expense_ratio",
-   "content_hash": "sha256:433ef52f85445c18125d6cf96516841fd55ae908f53f139fd1690db75120331d"
+   "content_hash": "sha256:982f2d7b4a97dd205c6e865d310f8077c679d58a25b9cb0af76a7585130531ab"
   },
   {
    "chunk_id": "hdfc-mid-cap::fund_managers",
@@ -236,7 +236,7 @@
   },
   {
    "chunk_id": "hdfc-pharma-and-healthcare::expense_ratio",
-   "content_hash": "sha256:8ffbbb4595f788e38c0c9d3874c764d79267974a6e1ce5025a66acc304c17e45"
+   "content_hash": "sha256:516c15e37f291a0eccb32c60e062c245313cd7509df1191395829ddddc856531"
   },
   {
    "chunk_id": "hdfc-pharma-and-healthcare::fund_managers",

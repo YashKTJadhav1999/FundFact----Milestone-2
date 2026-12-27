@@ -1,6 +1,6 @@
 {
   "doc_id": "kfintech-cas",
-  "fetched_at": "2026-12-26T11:24:17Z",
+  "fetched_at": "2026-12-27T11:32:25Z",
   "origin": "scrape",
   "source_url": "https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement",
   "text": "## Consolidated Account Statement\n\"KFintech and CAMS have come together to provide great convenience to investors by allowing them to see a consolidated view of their portfolio as a Mailback Statement. If you have registered an email address in your folios across Funds serviced by CAMS and KFintech, you can use this Mailback Service to obtain a consolidated PDF Account Statement at your registered email address\"\nStatement Type\nSummary\nDetailed\nPeriod\nCurrent Financial Year\nPrevious Financial Year\nSpecific Period\nWith zero balance folio\nEnter Email ID\nEnter PAN (optional)\nEnter Password\ni Password requirements\nYour password must contain:\nMinimum 8 characters\n1 uppercase letter (A–Z)\n1 lowercase letter (a–z)\n1 number (0–9)\n1 special character\nAllowed special characters:\n@ ! # $ * _ - & % ^ + = . , ; : ( ) [ ] < > / | ' \"\nRe-Enter Password\nSecurity Check\nRefresh Image\nNote : The statement will be delivered to you in a secure PDF format, please enter a self-extraction password to secure the statement.\nYou will need this password to open the statement.\nBy clicking Submit you will be requesting us to consolidate your investments across your holdings in KFintech served Mutual Funds and to send the statement via email.",

@@ -3,9 +3,9 @@
   "benchmark": "BSE Healthcare Total Return Index",
   "category": "Equity",
   "exit_load": "Exit load of 1%, if redeemed within 30 days.",
-  "expense_ratio_as_on": "2026-12-19",
+  "expense_ratio_as_on": "2026-12-24",
   "expense_ratio_pct": 1.03,
-  "fetched_at": "2026-12-26T11:24:14Z",
+  "fetched_at": "2026-12-27T11:32:23Z",
   "fund_managers": [
     "Nikhil Mathur",
     "Bhagyesh Kagalkar",

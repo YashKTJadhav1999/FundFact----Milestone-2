@@ -17,10 +17,10 @@
     "overview": 8,
     "process": 1
   },
-  "corpus_hash": "sha256:08a564cc11b7025418d6d1a79a7ec881ded2982c4dcd283a5689ec725372d64a",
+  "corpus_hash": "sha256:18060679d1ae76c749371590994f67a0db0ef7c72d7a7fac78d97b6cd6c7ada3",
   "dim": 384,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "run_date": "2026-12-26",
+  "run_date": "2026-12-27",
   "schemes": [
     "hdfc-defence",
     "hdfc-elss-tax-saver",
