@@ -3,9 +3,9 @@
   "benchmark": "Domestic Price of Silver",
   "category": "Commodities",
   "exit_load": "Exit load of 1%, if redeemed within 15 days.",
-  "expense_ratio_as_on": "2026-12-24",
+  "expense_ratio_as_on": "2026-12-28",
   "expense_ratio_pct": 0.22,
-  "fetched_at": "2026-12-29T13:14:59Z",
+  "fetched_at": "2026-12-30T12:28:43Z",
   "fund_managers": [
     "Arun Agarwal",
     "Nandita Menezes"

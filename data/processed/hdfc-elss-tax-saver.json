@@ -3,9 +3,9 @@
   "benchmark": "NIFTY 500 Total Return Index",
   "category": "Equity",
   "exit_load": "Nil",
-  "expense_ratio_as_on": "2026-12-24",
+  "expense_ratio_as_on": "2026-12-28",
   "expense_ratio_pct": 1.18,
-  "fetched_at": "2026-12-29T13:15:04Z",
+  "fetched_at": "2026-12-30T12:28:48Z",
   "fund_managers": [
     "Amar Kalkundrikar",
     "Gopal Agrawal"
