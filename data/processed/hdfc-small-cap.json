@@ -3,9 +3,9 @@
   "benchmark": "BSE 250 SmallCap Total Return Index",
   "category": "Equity",
   "exit_load": "Exit load of 1% if redeemed within 1 year",
-  "expense_ratio_as_on": "2026-12-28",
+  "expense_ratio_as_on": "2026-12-29",
   "expense_ratio_pct": 0.78,
-  "fetched_at": "2026-12-30T12:28:41Z",
+  "fetched_at": "2026-12-31T12:50:16Z",
   "fund_managers": [
     "Chirag Setalvad",
     "Gopal Agrawal",
