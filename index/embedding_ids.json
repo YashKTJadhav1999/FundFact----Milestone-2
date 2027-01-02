@@ -16,7 +16,7 @@
   },
   {
    "chunk_id": "hdfc-defence::expense_ratio",
-   "content_hash": "sha256:49f33627ea3d488590c7c56062cb86971901b9d6fab6d8b49a380e1c0c49a81a"
+   "content_hash": "sha256:e5ed77ce83a8077ed10d1c93edc996ddd3ef1397be72b3a3cf38a602780c274d"
   },
   {
    "chunk_id": "hdfc-defence::fund_managers",
@@ -60,7 +60,7 @@
   },
   {
    "chunk_id": "hdfc-elss-tax-saver::expense_ratio",
-   "content_hash": "sha256:0fb33884e235e3c817a6e347a4b84147a7b60f4faa74bd30eb19dd78bc773f91"
+   "content_hash": "sha256:19a25542645164025f94c8844ee585e5daaf204451c883c1fc0cbdf88ffb1fa2"
   },
   {
    "chunk_id": "hdfc-elss-tax-saver::fund_managers",
@@ -104,7 +104,7 @@
   },
   {
    "chunk_id": "hdfc-large-cap::expense_ratio",
-   "content_hash": "sha256:8f723cf250d7400f32025e7a88ada67e85fe2340a05a1ae2f60308cfd489d97f"
+   "content_hash": "sha256:3d232017e79a34e3a38ca633a3915469b6a502716f6cc0ab63a1806c56bc9c35"
   },
   {
    "chunk_id": "hdfc-large-cap::fund_managers",
@@ -148,7 +148,7 @@
   },
   {
    "chunk_id": "hdfc-mid-cap::expense_ratio",
-   "content_hash": "sha256:109ff9e6bf1fba32a25472cdf9d536ba186780554ad7d99f25822bed66163581"
+   "content_hash": "sha256:ccdff8d163d976ed29f566dd577b1c4111f978d2a0274ee10522eb83ea2e44ea"
   },
   {
    "chunk_id": "hdfc-mid-cap::fund_managers",
@@ -192,7 +192,7 @@
   },
   {
    "chunk_id": "hdfc-multi-cap::expense_ratio",
-   "content_hash": "sha256:0ba6098806a51151b4435571f59feffdd34d65ecc6817274664dc8e0dfc82371"
+   "content_hash": "sha256:da00dd9d1b05f0639e21020f3eeee2bbca24002f5d734bb01d169cfb8c95e519"
   },
   {
    "chunk_id": "hdfc-multi-cap::fund_managers",
@@ -236,7 +236,7 @@
   },
   {
    "chunk_id": "hdfc-pharma-and-healthcare::expense_ratio",
-   "content_hash": "sha256:7a09f12c5be42f8d1f32122e66e07d6a8f4152056d0bf6d9152cd7c522652604"
+   "content_hash": "sha256:2707905b5c0cecf71ff4c90c9fcdf3592e8c5ffea974fb4cc316d2e17348976e"
   },
   {
    "chunk_id": "hdfc-pharma-and-healthcare::fund_managers",
@@ -280,7 +280,7 @@
   },
   {
    "chunk_id": "hdfc-silver-etf-fof::expense_ratio",
-   "content_hash": "sha256:2c1cd9dacb7daf567deee7879264718bde1091e7e5b6903365824f71b17f9fb0"
+   "content_hash": "sha256:0190393f8d12e4a959cccb7fc477457a6a4648d8cc7a644efdb33a5463b0c3f0"
   },
   {
    "chunk_id": "hdfc-silver-etf-fof::fund_managers",
@@ -324,7 +324,7 @@
   },
   {
    "chunk_id": "hdfc-small-cap::expense_ratio",
-   "content_hash": "sha256:efc468fad72fcf29c9721ea37cb93099685d0d7947f568b03050432616782094"
+   "content_hash": "sha256:9eb0a1af462e8ebb18cb965d9a61ef803dd5e60870e14f9a0c93a801e3a56364"
   },
   {
    "chunk_id": "hdfc-small-cap::fund_managers",

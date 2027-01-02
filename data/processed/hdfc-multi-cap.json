@@ -3,9 +3,9 @@
   "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
   "category": "Equity",
   "exit_load": "Exit load of 1% if redeemed within 1 year.",
-  "expense_ratio_as_on": "2026-12-29",
+  "expense_ratio_as_on": "2026-12-31",
   "expense_ratio_pct": 0.94,
-  "fetched_at": "2026-12-31T12:50:19Z",
+  "fetched_at": "2027-01-02T11:52:43Z",
   "fund_managers": [
     "Amar Kalkundrikar",
     "Gopal Agrawal",

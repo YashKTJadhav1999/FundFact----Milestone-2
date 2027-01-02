@@ -3,9 +3,9 @@
   "benchmark": "NIFTY 100 Total Return Index",
   "category": "Equity",
   "exit_load": "Exit load of 1% if redeemed within 1 year",
-  "expense_ratio_as_on": "2026-12-29",
+  "expense_ratio_as_on": "2026-12-31",
   "expense_ratio_pct": 1.0,
-  "fetched_at": "2026-12-31T12:50:17Z",
+  "fetched_at": "2027-01-02T11:52:41Z",
   "fund_managers": [
     "Rahul Baijal",
     "Bhagyesh Kagalkar",
